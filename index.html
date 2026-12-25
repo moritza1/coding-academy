@@ -5,17 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="description" content="آکادمی حرفه‌ای یادگیری برنامه‌نویسی از صفر تا پروژه واقعی">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <title>آکادمی کدنویسی | از صفر تا پروژه</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root{
   --bg:#0b1020;
-  --bg2:#0f172a;
   --card:rgba(255,255,255,.04);
-  --card-solid:#131c33;
   --ink:#e8eefc;
   --muted:#8fa0c2;
   --line:rgba(255,255,255,.08);
@@ -26,13 +22,13 @@
   --yellow:#ffc857;
   --pink:#ff7ac6;
   --cyan:#4dd6ff;
-  --navy:#0a1226;
   --shadow:0 20px 50px -20px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
-  margin:0;background:
+  margin:0;
+  background:
     radial-gradient(1000px 600px at 85% -10%,rgba(108,140,255,.18),transparent 60%),
     radial-gradient(800px 500px at -10% 10%,rgba(139,92,246,.16),transparent 60%),
     radial-gradient(700px 400px at 50% 110%,rgba(34,197,139,.12),transparent 60%),
@@ -44,25 +40,31 @@ body{
 }
 ::selection{background:rgba(108,140,255,.35)}
 
-/* Header */
 header{
   position:sticky;top:0;z-index:20;
-  background:linear-gradient(180deg,rgba(10,18,38,.92),rgba(10,18,38,.75));
+  background:linear-gradient(180deg,rgba(10,18,38,.94),rgba(10,18,38,.78));
   backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
   padding:14px 18px;
 }
 .head{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-size:17px;font-weight:900;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
-.brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:grid;place-items:center;font-size:16px;box-shadow:0 8px 20px -6px rgba(108,140,255,.7)}
+.brand .logo{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  display:grid;place-items:center;font-size:16px;
+  box-shadow:0 8px 20px -6px rgba(108,140,255,.7);
+}
 .sub{font-size:11px;color:var(--muted);margin-top:2px}
-.badge{font-size:10.5px;padding:6px 10px;border-radius:20px;background:rgba(34,197,139,.12);color:#7ff0c1;border:1px solid rgba(34,197,139,.25);white-space:nowrap}
+.badge{
+  font-size:10.5px;padding:6px 10px;border-radius:20px;
+  background:rgba(34,197,139,.12);color:#7ff0c1;
+  border:1px solid rgba(34,197,139,.25);white-space:nowrap;
+}
 .badge.off{background:rgba(255,107,122,.1);color:#ffb3bb;border-color:rgba(255,107,122,.25)}
 
-/* Layout */
 main{max-width:960px;margin:auto;padding:22px 16px 60px}
 
-/* Hero */
 .hero{
   position:relative;overflow:hidden;
   background:linear-gradient(120deg,#1b2a5e 0%,#3b4fc0 50%,#7a4bd6 100%);
@@ -77,9 +79,12 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
 .hero h1{font-size:22px;margin:0 0 8px;font-weight:900;letter-spacing:-.3px}
 .hero p{font-size:13px;line-height:2;color:#dfe6ff;margin:0;max-width:640px}
 .hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.chip{font-size:11px;padding:5px 10px;border-radius:20px;background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+.chip{
+  font-size:11px;padding:5px 10px;border-radius:20px;
+  background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.18);
+}
 
-/* Progress */
 .progress{
   background:var(--card);border:1px solid var(--line);
   border-radius:16px;padding:14px 16px;margin-bottom:16px;
@@ -90,11 +95,9 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
 .track{height:8px;border-radius:20px;background:rgba(255,255,255,.07);overflow:hidden}
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue2),var(--pink));transition:width .5s cubic-bezier(.4,0,.2,1);border-radius:20px}
 
-/* Nav */
 .nav{display:flex;gap:8px;margin-bottom:16px}
 .nav button{flex:1}
 
-/* Cards */
 .card{
   background:var(--card);border:1px solid var(--line);
   border-radius:20px;padding:20px;margin-bottom:16px;
@@ -107,25 +110,40 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
   background:rgba(108,140,255,.12);padding:4px 10px;border-radius:20px;
   border:1px solid rgba(108,140,255,.25);
 }
-.card h2{font-size:20px;margin:12px 0 12px;font-weight:900;letter-spacing:-.2px;line-height:1.5}
+.card h2{font-size:20px;margin:12px 0;font-weight:900;letter-spacing:-.2px;line-height:1.5}
 .explain{font-size:13.5px;line-height:2.1;color:#c9d3ea}
-.explain code,.task code,.hint code,.answer code{
-  direction:ltr;display:inline-block;
-  background:rgba(108,140,255,.14);color:#b9c6ff;
-  border-radius:6px;padding:1px 7px;font-family:'JetBrains Mono',monospace;
-  font-size:12.5px;border:1px solid rgba(108,140,255,.2);
-}
 
-/* Callouts */
-.tip,.task,.hint,.answer,.note{border-radius:14px;padding:14px 16px;margin-top:14px;font-size:12.5px;line-height:2}
+.explain code, .task code, .hint code, .answer code{
+  direction:ltr;display:inline-block;
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  border-radius:6px;padding:1px 7px;
+}
+.explain code{background:rgba(108,140,255,.14);color:#b9c6ff;border:1px solid rgba(108,140,255,.2)}
+.task code{background:rgba(34,197,139,.14);color:#7ff0c1;border:1px solid rgba(34,197,139,.2)}
+.hint code{background:rgba(255,200,87,.12);color:#ffe1a3;border:1px solid rgba(255,200,87,.2)}
+.answer code{background:rgba(255,122,198,.12);color:#ffb8e4;border:1px solid rgba(255,122,198,.2)}
+
+.tip,.task,.hint,.answer{
+  border-radius:14px;padding:14px 16px;margin-top:14px;
+  font-size:12.5px;line-height:2;
+}
 .tip{background:rgba(77,214,255,.08);color:#a8e6ff;border:1px solid rgba(77,214,255,.2)}
 .tip b,.task b,.hint b,.answer b{display:block;margin-bottom:4px;font-weight:800}
 .task{background:rgba(34,197,139,.08);border:1px solid rgba(34,197,139,.25);color:#c9f7e3}
 .hint{background:rgba(255,200,87,.08);color:#ffe1a3;border:1px solid rgba(255,200,87,.25)}
 .answer{background:rgba(34,197,139,.1);color:#b9f5d8;border:1px solid rgba(34,197,139,.3);direction:rtl}
-.answer pre{direction:ltr;text-align:left;background:rgba(0,0,0,.35);border-radius:10px;padding:12px;margin:8px 0;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.9;overflow-x:auto;color:#e2edff;border:1px solid rgba(255,255,255,.06)}
+.answer pre{
+  direction:ltr;text-align:left;background:rgba(0,0,0,.35);
+  border-radius:10px;padding:12px;margin:8px 0;
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.9;
+  overflow-x:auto;color:#e2edff;border:1px solid rgba(255,255,255,.06);
+}
+.answer pre .kw{color:#c792ea}
+.answer pre .str{color:#c3e88d}
+.answer pre .num{color:#f78c6c}
+.answer pre .com{color:#5c6b8a}
+#answerNote{font-size:12px;line-height:2;margin-top:8px;color:#b9f5d8}
 
-/* Editor */
 .editor{
   background:#0a1020;border-radius:16px;overflow:hidden;margin-top:14px;
   border:1px solid rgba(255,255,255,.08);
@@ -143,12 +161,19 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
 .dots i:nth-child(2){background:#febc2e}
 .dots i:nth-child(3){background:#28c840}
 
-.code-wrap{position:relative;display:flex}
+.code-wrap{position:relative;display:flex;align-items:stretch;direction:ltr}
 .gutter{
-  user-select:none;padding:14px 8px 14px 12px;text-align:right;
-  color:#3d4a63;font:13px/1.85 'JetBrains Mono',monospace;
-  background:rgba(255,255,255,.015);border-left:1px solid rgba(255,255,255,.05);
-  min-width:38px;
+  user-select:none;
+  padding:14px 10px 14px 12px;
+  text-align:right;
+  color:#3d4a63;
+  font:13.5px/1.85 'JetBrains Mono',monospace;
+  background:rgba(255,255,255,.015);
+  border-right:1px solid rgba(255,255,255,.05);
+  min-width:40px;
+  white-space:pre;
+  direction:ltr;
+  overflow:hidden;
 }
 .editor textarea{
   flex:1;width:100%;min-height:170px;resize:vertical;
@@ -156,10 +181,10 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
   padding:14px;direction:ltr;text-align:left;
   font:13.5px/1.85 'JetBrains Mono',Consolas,monospace;
   tab-size:4;caret-color:var(--blue);
+  white-space:pre;overflow:auto;
 }
 .editor textarea::placeholder{color:#3d4a63}
 
-/* Actions */
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btn{
   border:0;border-radius:11px;padding:11px 16px;
@@ -178,7 +203,6 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
 .success{background:linear-gradient(135deg,#16a06b,#22c58b);color:#fff;width:100%;margin-top:12px;box-shadow:0 10px 24px -10px rgba(34,197,139,.6)}
 .success:hover:not(:disabled){box-shadow:0 12px 28px -8px rgba(34,197,139,.75)}
 
-/* Result */
 .resulthead{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-top:18px;color:var(--muted)}
 .status{border-radius:20px;padding:4px 10px;font-size:10.5px;background:rgba(255,255,255,.07);color:#9aa9c7;border:1px solid rgba(255,255,255,.08)}
 .status.ok{background:rgba(34,197,139,.15);color:#7ff0c1;border-color:rgba(34,197,139,.3)}
@@ -192,17 +216,16 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
   overflow-x:auto;
 }
 .output.err{color:#ffb3bb}
-.feedback{font-size:12.5px;line-height:2;color:#9aa9c7;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
+.feedback{
+  font-size:12.5px;line-height:2;color:#9aa9c7;
+  padding:10px 12px;border-radius:10px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);
+}
 .feedback.err{color:#ffb3bb;background:rgba(255,107,122,.08);border-color:rgba(255,107,122,.2)}
 .feedback.ok{color:#7ff0c1;background:rgba(34,197,139,.08);border-color:rgba(34,197,139,.2)}
 
-/* Small */
 .smallnote{font-size:11px;color:#6b7a96;line-height:2;text-align:center;padding:14px}
 
-/* Syntax highlighting in answer */
-.answer .kw{color:#c792ea}.answer .str{color:#c3e88d}.answer .num{color:#f78c6c}.answer .com{color:#5c6b8a}
-
-/* Responsive */
 @media(min-width:720px){
   main{padding-top:28px}
   .hero{padding:30px 28px}
@@ -216,7 +239,6 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
   .btn{padding:10px 13px;font-size:12px}
 }
 
-/* Animations */
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card,.hero,.progress{animation:fadeIn .4s ease both}
 .card:nth-child(2){animation-delay:.05s}
@@ -269,7 +291,15 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
       <button class="btn secondary" id="answerBtn">📖 نمایش پاسخ</button>
     </div>
     <div id="hint" class="hint" hidden></div>
-    <div id="answer" class="answer" hidden></div>
+    <div id="answer" class="answer" hidden>
+      <b>📖 پاسخ پیشنهادی</b>
+      <pre id="answerCode"></pre>
+      <div id="answerNote"></div>
+      <div class="actions">
+        <button class="btn secondary" id="copyAnswer">📋 کپی پاسخ</button>
+        <button class="btn secondary" id="insertAnswer">📥 درج در ویرایشگر</button>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -281,7 +311,7 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
       </div>
       <div class="code-wrap">
         <div class="gutter" id="gutter">1</div>
-        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="کدت را اینجا بنویس..."></textarea>
+        <textarea id="code" dir="ltr" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="کدت را اینجا بنویس..."></textarea>
       </div>
     </div>
     <div class="actions">
@@ -298,17 +328,18 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
   </section>
 
   <div class="smallnote">
-    پیشرفت درس‌ها روی همین مرورگر ذخیره می‌شود. برای حفظ حالت آفلاین، این صفحه باید یک‌بار با اینترنت و از یک نشانی HTTPS بارگذاری شود.
+    پیشرفت درس‌ها در همین مرورگر ذخیره می‌شود. برای اولین بار، برای بارگذاری موتور Python به اینترنت نیاز است.
   </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
 <script>
 /* ============================================================
-   داده‌های درس‌ها — ۲۴ درس از مقدماتی تا پیشرفته
+   درس‌های پایه
+   برای درس جدید، فایل extra-lessons.js را بساز (پایین‌تر توضیح داده شده)
    ============================================================ */
-const lessons = [
-  /* 1 */ {
+const BASE_LESSONS = [
+  {
     title:"اولین دستور: print",
     explain:'برنامه‌نویسی یعنی دستور دادن به کامپیوتر. دستور <code>print()</code> برای نمایش نوشته یا نتیجه است. نمونه: <code>print("سلام")</code>',
     tip:'متن را داخل کوتیشن " " می‌گذاریم. پرانتزها هم بخشی از دستور هستند.',
@@ -319,7 +350,7 @@ const lessons = [
     answerNote:'خط اول: print برای چاپ. داخل پرانتز یک متن (string) قرار گرفته که با " " احاطه شده است.',
     expected:'سلام مرتضی'
   },
-  /* 2 */ {
+  {
     title:"متن و عدد",
     explain:'عدد را مستقیم می‌نویسیم، اما متن باید داخل کوتیشن باشد. <code>print(25)</code> عدد را نمایش می‌دهد و <code>print("Python")</code> یک نوشته را.',
     tip:'عدد برای محاسبه است؛ متن برای نوشته‌هاست.',
@@ -330,7 +361,7 @@ const lessons = [
     answerNote:'خط اول عدد 1405 را بدون کوتیشن چاپ می‌کند. خط دوم متن Python را با کوتیشن چاپ می‌کند.',
     expected:'1405\nPython'
   },
-  /* 3 */ {
+  {
     title:"متغیر؛ جعبه اطلاعات",
     explain:'متغیر نامی برای نگهداری اطلاعات است. <code>name = "Ali"</code> یعنی متن Ali را در متغیری به نام name ذخیره کن. سپس <code>print(name)</code> آن را نشان می‌دهد.',
     tip:'علامت = در اینجا یعنی مقدار سمت راست را در نام سمت چپ ذخیره کن.',
@@ -341,7 +372,7 @@ const lessons = [
     answerNote:'خط اول متغیر city را با مقدار "Yazd" می‌سازد. خط دوم مقدار ذخیره‌شده در city را چاپ می‌کند.',
     expected:'Yazd'
   },
-  /* 4 */ {
+  {
     title:"محاسبه با پایتون",
     explain:'پایتون مثل ماشین‌حساب جمع <code>+</code>، تفریق <code>-</code>، ضرب <code>*</code> و تقسیم <code>/</code> را انجام می‌دهد.',
     tip:'برای ضرب از ستاره * استفاده می‌کنیم، نه ×.',
@@ -352,7 +383,7 @@ const lessons = [
     answerNote:'پایتون ابتدا 25 + 17 را محاسبه می‌کند (نتیجه 42) و سپس print آن را چاپ می‌کند.',
     expected:'42'
   },
-  /* 5 */ {
+  {
     title:"متغیر و محاسبه",
     explain:'می‌توانیم نتیجه محاسبه را در متغیر ذخیره کنیم و بعداً استفاده کنیم. <code>total = 10 + 5</code> نتیجه را در total نگه می‌دارد.',
     tip:'متغیرها می‌توانند مقدارشان را تغییر دهند.',
@@ -363,7 +394,7 @@ const lessons = [
     answerNote:'خط اول متغیر name را می‌سازد. خط دوم مقدار آن را چاپ می‌کند.',
     expected:'Morteza'
   },
-  /* 6 */ {
+  {
     title:"تصمیم‌گیری با if",
     explain:'برای تصمیم‌گیری از <code>if</code> استفاده می‌کنیم. بعد از شرط دونقطه می‌آید و دستور داخل شرط باید تورفته باشد.',
     tip:'تورفتگی در پایتون مهم است؛ معمولاً چهار فاصله می‌گذاریم.',
@@ -374,7 +405,7 @@ const lessons = [
     answerNote:'خط اول متغیر score را 20 می‌کند. خط دوم شرط را بررسی می‌کند. خط سوم (با تورفتگی) فقط اگر شرط درست باشد اجرا می‌شود.',
     expected:'قبولی'
   },
-  /* 7 */ {
+  {
     title:"if و else",
     explain:'وقتی شرط درست نباشد، <code>else</code> اجرا می‌شود. <code>if ...: ... else: ...</code> یعنی «اگر ... وگرنه ...».',
     tip:'else هیچ شرطی ندارد و همیشه بعد از if می‌آید.',
@@ -385,7 +416,7 @@ const lessons = [
     answerNote:'چون 15 >= 18 نادرست است، پایتون به بخش else می‌رود و «نوجوان» را چاپ می‌کند.',
     expected:'نوجوان'
   },
-  /* 8 */ {
+  {
     title:"تکرار با حلقه for",
     explain:'حلقه کاری را تکرار می‌کند. <code>for n in range(1, 4):</code> همراه با <code>print(n)</code> اعداد ۱ تا ۳ را نمایش می‌دهد.',
     tip:'عدد انتهایی range در خروجی نمی‌آید؛ برای نمایش ۳، پایان را ۴ می‌نویسیم.',
@@ -396,8 +427,8 @@ const lessons = [
     answerNote:'حلقه سه بار اجرا می‌شود: n=1، n=2، n=3. هر بار print(n) عدد را در یک خط چاپ می‌کند.',
     expected:'1\n2\n3'
   },
-  /* 9 */ {
-    title:"حلقه و جمع (مسئله‌محور)",
+  {
+    title:"حلقه و جمع",
     explain:'می‌توانیم داخل حلقه محاسبه انجام دهیم. متغیری به نام total بساز و در هر دور حلقه مقداری به آن اضافه کن.',
     tip:'<code>total += n</code> یعنی total = total + n.',
     task:'با حلقه for، حاصل جمع اعداد 1 تا 5 را محاسبه و چاپ کن (نتیجه باید 15 باشد).',
@@ -407,7 +438,7 @@ const lessons = [
     answerNote:'total از 0 شروع می‌شود. حلقه اعداد 1 تا 5 را اضافه می‌کند: 0+1+2+3+4+5 = 15. سپس 15 چاپ می‌شود.',
     expected:'15'
   },
-  /* 10 */ {
+  {
     title:"لیست؛ چند داده کنار هم",
     explain:'لیست چند مقدار را کنار هم نگه می‌دارد. نمونه: <code>fruits = ["apple", "banana"]</code> و برای نمایش آن <code>print(fruits)</code>.',
     tip:'شماره‌گذاری اعضای لیست از صفر شروع می‌شود.',
@@ -418,7 +449,7 @@ const lessons = [
     answerNote:'لیست با [] ساخته می‌شود. print(fruits) کل لیست را با فرمت پایتون چاپ می‌کند.',
     expected:"['apple', 'banana']"
   },
-  /* 11 */ {
+  {
     title:"دسترسی به اعضای لیست",
     explain:'برای دسترسی به یک عضو لیست از ایندکس استفاده می‌کنیم. <code>fruits[0]</code> اولین عضو و <code>fruits[1]</code> دومین عضو است.',
     tip:'ایندکس از صفر شروع می‌شود؛ پس اولین عضو ایندکس 0 دارد.',
@@ -429,7 +460,7 @@ const lessons = [
     answerNote:'nums[1] به دومین عضو لیست اشاره می‌کند که مقدارش 20 است.',
     expected:'20'
   },
-  /* 12 */ {
+  {
     title:"حلقه روی لیست",
     explain:'می‌توانیم روی اعضای لیست حلقه بزنیم: <code>for item in list:</code> هر بار یکی از اعضا را در item قرار می‌دهد.',
     tip:'این روش برای پردازش همه اعضای لیست بسیار رایج است.',
@@ -440,7 +471,7 @@ const lessons = [
     answerNote:'حلقه سه بار اجرا می‌شود و هر بار یکی از رنگ‌ها را چاپ می‌کند.',
     expected:'red\ngreen\nblue'
   },
-  /* 13 */ {
+  {
     title:"تابع؛ دستور قابل استفاده دوباره",
     explain:'تابع مجموعه‌ای از دستورهاست که نام دارد. با <code>def</code> تابع را تعریف می‌کنیم و با نوشتن نامش آن را اجرا می‌کنیم.',
     tip:'بدنه تابع باید با چهار فاصله از ابتدای خط جلوتر باشد.',
@@ -451,7 +482,7 @@ const lessons = [
     answerNote:'خطوط 1-2 تابع را تعریف می‌کنند (فقط تعریف، اجرا نمی‌شود). خط 4 تابع را اجرا می‌کند و print داخلش اجرا می‌شود.',
     expected:'خوش آمدی'
   },
-  /* 14 */ {
+  {
     title:"تابع با پارامتر",
     explain:'تابع می‌تواند ورودی بگیرد. <code>def greet(name):</code> تابعی است که یک نام می‌گیرد و با آن کار می‌کند.',
     tip:'پارامتر داخل پرانتز تعریف تابع قرار می‌گیرد.',
@@ -462,8 +493,8 @@ const lessons = [
     answerNote:'تابع greet پارامتر name را می‌گیرد. وقتی greet("Ali") صدا زده می‌شود، name برابر "Ali" می‌شود و «سلام Ali» چاپ می‌شود.',
     expected:'سلام Ali'
   },
-  /* 15 */ {
-    title:"تابع با return (مسئله‌محور)",
+  {
+    title:"تابع با return",
     explain:'تابع می‌تواند نتیجه را برگرداند. <code>return</code> مقدار را از تابع خارج می‌کند تا بتوانیم از آن استفاده کنیم.',
     tip:'تفاوت print و return: print نمایش می‌دهد، return مقدار را برمی‌گرداند.',
     task:'تابعی به نام add بساز که دو عدد بگیرد و حاصل جمعشان را برگرداند. سپس <code>print(add(3, 4))</code> را اجرا کن (نتیجه 7).',
@@ -473,7 +504,7 @@ const lessons = [
     answerNote:'add(3, 4) مقدار 7 را برمی‌گرداند. print آن را چاپ می‌کند.',
     expected:'7'
   },
-  /* 16 */ {
+  {
     title:"دیکشنری؛ داده‌های کلید-مقدار",
     explain:'دیکشنری داده‌ها را به صورت کلید:مقدار نگه می‌دارد. <code>person = {"name": "Ali", "age": 25}</code> و دسترسی با <code>person["name"]</code>.',
     tip:'کلیدها معمولاً متن هستند و باید یکتا باشند.',
@@ -484,8 +515,8 @@ const lessons = [
     answerNote:'دیکشنری با {} ساخته می‌شود. person["name"] مقدار "Ali" را برمی‌گرداند.',
     expected:'Ali'
   },
-  /* 17 */ {
-    title:"ترکیب شرط و حلقه (مسئله‌محور)",
+  {
+    title:"ترکیب شرط و حلقه",
     explain:'می‌توانیم داخل حلقه شرط بگذاریم. مثلاً فقط اعداد زوج را چاپ کنیم.',
     tip:'عملگر <code>%</code> باقیمانده تقسیم را می‌دهد. <code>n % 2 == 0</code> یعنی زوج است.',
     task:'با حلقه for، اعداد زوج بین 1 تا 10 را چاپ کن (نتیجه: 2، 4، 6، 8، 10 هر کدام در یک خط).',
@@ -495,7 +526,7 @@ const lessons = [
     answerNote:'حلقه 1 تا 10 را می‌گردد. شرط n % 2 == 0 فقط برای اعداد زوج درست است. فقط همان‌ها چاپ می‌شوند.',
     expected:'2\n4\n6\n8\n10'
   },
-  /* 18 */ {
+  {
     title:"مدیریت خطا با try/except",
     explain:'گاهی کد خطا می‌دهد. با <code>try/except</code> می‌توانیم خطا را مدیریت کنیم و برنامه متوقف نشود.',
     tip:'کد مشکوک را در try و راه‌حل خطا را در except قرار می‌دهیم.',
@@ -506,7 +537,7 @@ const lessons = [
     answerNote:'تقسیم بر صفر خطای ZeroDivisionError می‌دهد. except آن را می‌گیرد و پیام چاپ می‌کند.',
     expected:'خطا رخ داد'
   },
-  /* 19 */ {
+  {
     title:"خواندن ورودی کاربر با input",
     explain:'با <code>input()</code> می‌توان از کاربر ورودی گرفت. خروجی input همیشه متن است؛ برای عدد باید تبدیل کنیم.',
     tip:'<code>int(input())</code> متن را به عدد تبدیل می‌کند.',
@@ -518,8 +549,8 @@ const lessons = [
     expected:'25',
     needsInput:'5'
   },
-  /* 20 */ {
-    title:"کار با رشته (مسئله‌محور)",
+  {
+    title:"کار با رشته",
     explain:'رشته‌ها (متن) توابع مفیدی دارند. <code>len(s)</code> طول رشته و <code>s.upper()</code> حروف را بزرگ می‌کند.',
     tip:'رشته‌ها قابل تغییر نیستند اما متدهای زیادی دارند.',
     task:'رشته‌ای به نام text با مقدار «hello» بساز و تعداد کاراکترهای آن را چاپ کن (نتیجه 5).',
@@ -529,7 +560,7 @@ const lessons = [
     answerNote:'len("hello") تعداد کاراکترهای رشته را برمی‌گرداند که 5 است.',
     expected:'5'
   },
-  /* 21 */ {
+  {
     title:"حلقه while",
     explain:'حلقه while تا وقتی شرط برقرار است تکرار می‌شود. <code>while n < 5:</code> تا وقتی n کمتر از 5 باشد اجرا می‌شود.',
     tip:'مراقب باش شرط پایان داشته باشد وگرنه حلقه بی‌نهایت می‌شود.',
@@ -540,8 +571,8 @@ const lessons = [
     answerNote:'n از 1 شروع می‌شود. تا وقتی n<=3 باشد چاپ و افزایش می‌یابد. وقتی n=4 شد حلقه تمام می‌شود.',
     expected:'1\n2\n3'
   },
-  /* 22 */ {
-    title:"پروژه کوچک: میانگین (مسئله‌محور)",
+  {
+    title:"پروژه کوچک: میانگین",
     explain:'می‌توانیم چند عدد را در لیست ذخیره و میانگینشان را حساب کنیم. <code>sum()</code> جمع و <code>len()</code> تعداد را می‌دهد.',
     tip:'میانگین = جمع اعداد ÷ تعداد اعداد.',
     task:'لیستی به نام scores با مقادیر 10، 20، 30 بساز و میانگین آن را چاپ کن (نتیجه 20.0).',
@@ -551,7 +582,7 @@ const lessons = [
     answerNote:'sum(scores)=60 و len(scores)=3. تقسیم 60/3 = 20.0 می‌شود که چاپ می‌شود.',
     expected:'20.0'
   },
-  /* 23 */ {
+  {
     title:"پروژه کوچک: ماشین حساب جمع",
     explain:'در این پروژه متغیر، عدد و جمع را کنار هم می‌گذاریم. پروژه‌های واقعی از ترکیب همین مفاهیم ساخته می‌شوند.',
     tip:'کد را مرحله‌به‌مرحله بنویس؛ لازم نیست همه چیز را حفظ کنی.',
@@ -562,8 +593,8 @@ const lessons = [
     answerNote:'a=12 و b=8. print(a+b) جمع 20 را چاپ می‌کند.',
     expected:'20'
   },
-  /* 24 */ {
-    title:"پروژه نهایی: شمارش حروف (مسئله‌محور)",
+  {
+    title:"پروژه نهایی: شمارش حروف",
     explain:'در این پروژه ترکیبی از حلقه، شرط، رشته و شمارنده را به کار می‌بریم. یک پروژه واقعی کوچک!',
     tip:'شمارنده متغیری است که از صفر شروع می‌شود و هر بار یک واحد اضافه می‌گیرد.',
     task:'رشته‌ای به نام text با مقدار «banana» بساز و تعداد حروف «a» را در آن بشمار و چاپ کن (نتیجه 3).',
@@ -578,150 +609,183 @@ const lessons = [
 /* ============================================================
    وضعیت برنامه
    ============================================================ */
+let lessons = [];
 let idx = 0;
-let done = JSON.parse(localStorage.getItem('academy_done_v2') || '[]');
 let pyodide = null;
 let loading = null;
+let done = [];
+try {
+  done = JSON.parse(localStorage.getItem('academy_done_v2') || '[]');
+  if(!Array.isArray(done)) done = [];
+} catch(e) { done = []; }
 
 const el = id => document.getElementById(id);
+
+/* ============================================================
+   ابزارهای نمایش
+   ============================================================ */
+function toFaDigits(v){
+  return String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+}
+function escapeHtml(s){
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;');
+}
+
+/* ============================================================
+   نرمال‌سازی خروجی برای مقایسهٔ انعطاف‌پذیر
+   ============================================================ */
+function normalizeText(s){
+  let t = String(s ?? '');
+  t = t.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+
+  // تبدیل اعداد فارسی و عربی به انگلیسی
+  t = t.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+  t = t.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+
+  // یکسان‌سازی حروف عربی/فارسی
+  t = t.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ');
+
+  // یکسان‌سازی کوتیشن‌ها
+  t = t.replace(/"/g,"'");
+
+  let lines = t.split('\n').map(line => {
+    let l = line.replace(/[ \t]+/g,' ').trim();
+    l = l.replace(/\s*,\s*/g, ', ');
+    return l;
+  });
+
+  while(lines.length && lines[0] === '') lines.shift();
+  while(lines.length && lines[lines.length - 1] === '') lines.pop();
+
+  return lines.join('\n');
+}
+
+function isCorrect(lesson, rawOutput){
+  const normOut = normalizeText(rawOutput);
+
+  if(typeof lesson.validator === 'function'){
+    try {
+      if(lesson.validator(normOut, rawOutput)) return true;
+    } catch(e) {}
+  }
+
+  if(Array.isArray(lesson.acceptedOutputs)){
+    if(lesson.acceptedOutputs.some(x => normalizeText(x) === normOut)) return true;
+  }
+
+  if(lesson.expected !== undefined){
+    return normalizeText(lesson.expected) === normOut;
+  }
+
+  return false;
+}
 
 /* ============================================================
    ترجمه خطاهای پایتون به فارسی
    ============================================================ */
 const errorMap = [
-  { re: /IndentationError:\s*expected an indented block/i,
-    fa: 'خطای تورفتگی: در پایتون، بعد از هر دستوری که با «:» تمام می‌شود، خط بعدی باید تورفتگی (چهار فاصله) داشته باشد.' },
-  { re: /IndentationError:\s*unexpected indent/i,
-    fa: 'خطای تورفتگی: این خط بیش از حد تورفتگی دارد. تورفتگی‌ها را با هم هم‌تراز کن.' },
-  { re: /IndentationError/i,
-    fa: 'خطای تورفتگی: فاصله‌های ابتدای خطوط با هم هماهنگ نیستند. در پایتون تورفتگی بخشی از دستور است.' },
-  { re: /SyntaxError:\s*unexpected EOF/i,
-    fa: 'خطای نحو: کد ناقص است. احتمالاً یک پرانتز، کوتیشن یا دونقطه را فراموش کرده‌ای.' },
-  { re: /SyntaxError:\s*invalid syntax/i,
-    fa: 'خطای نحو: دستور نامعتبر است. املای دستور، پرانتزها و دونقطه‌ها را بررسی کن.' },
-  { re: /SyntaxError:\s*unterminated string/i,
-    fa: 'خطای نحو: یک متن (string) را باز کرده‌ای اما کوتیشن پایانی را نگذاشته‌ای.' },
-  { re: /NameError:\s*name '(.+?)' is not defined/i,
-    fa: 'خطای نام: متغیر یا تابع «{0}» تعریف نشده است. املای آن را بررسی کن یا قبل از استفاده تعریفش کن.' },
-  { re: /TypeError:\s*unsupported operand type/i,
-    fa: 'خطای نوع: نمی‌توان این دو مقدار را با هم جمع/محاسبه کرد. مثلاً جمع متن و عدد خطا می‌دهد.' },
-  { re: /TypeError:\s*can only concatenate str/i,
-    fa: 'خطای نوع: فقط متن را می‌توان به متن چسباند. برای تبدیل عدد به متن از <code>str()</code> استفاده کن.' },
-  { re: /TypeError:\s*'.*?' object is not callable/i,
-    fa: 'خطای نوع: این شیء قابل صدا زدن نیست. احتمالاً نام متغیر با نام تابع اشتباه شده است.' },
-  { re: /TypeError/i,
-    fa: 'خطای نوع: نوع داده‌ها با عملیاتی که انجام می‌دهی همخوانی ندارد.' },
-  { re: /ZeroDivisionError/i,
-    fa: 'خطای تقسیم بر صفر: تقسیم بر 0 در ریاضیات و پایتون تعریف نشده است.' },
-  { re: /ValueError:\s*invalid literal for int/i,
-    fa: 'خطای مقدار: <code>int()</code> نمی‌تواند این متن را به عدد تبدیل کند. ورودی باید فقط رقم باشد.' },
-  { re: /ValueError/i,
-    fa: 'خطای مقدار: مقدار نامعتبر است. نوع داده‌ای که وارد کرده‌ای با انتظار تابع همخوانی ندارد.' },
-  { re: /IndexError:\s*list index out of range/i,
-    fa: 'خطای ایندکس: به عضوی از لیست اشاره کرده‌ای که وجود ندارد. ایندکس از صفر شروع می‌شود.' },
-  { re: /KeyError:\s*'(.+?)'/i,
-    fa: 'خطای کلید: کلید «{0}» در دیکشنری وجود ندارد.' },
-  { re: /AttributeError:\s*'(.+?)' object has no attribute '(.+?)'/i,
-    fa: 'خطای ویژگی: شیء از نوع «{0}» ویژگی «{1}» را ندارد.' },
-  { re: /AttributeError/i,
-    fa: 'خطای ویژگی: این شیء چنین ویژگی یا متدی ندارد. املای آن را بررسی کن.' }
+  { re:/IndentationError:\s*expected an indented block/i,
+    fa:'خطای تورفتگی: بعد از دستوری که با «:» تمام می‌شود، خط بعدی باید تورفتگی (چهار فاصله) داشته باشد.' },
+  { re:/IndentationError:\s*unexpected indent/i,
+    fa:'خطای تورفتگی: این خط بیش از حد تورفتگی دارد. فاصله‌های ابتدای خط را با خطوط بالایی هم‌تراز کن.' },
+  { re:/IndentationError/i,
+    fa:'خطای تورفتگی: فاصله‌های ابتدای خطوط با هم هماهنگ نیستند. در پایتون تورفتگی بخشی از دستور است.' },
+  { re:/SyntaxError:\s*unexpected EOF/i,
+    fa:'خطای نحو: کد ناقص است. احتمالاً یک پرانتز، کوتیشن یا دونقطه را فراموش کرده‌ای.' },
+  { re:/SyntaxError:\s*expected ':'/i,
+    fa:'خطای نحو: دونقطه «:» را فراموش کرده‌ای. بعد از if/for/def/else باید : بگذاری.' },
+  { re:/SyntaxError:\s*invalid character/i,
+    fa:'خطای نحو: کاراکتر نامعتبر. احتمالاً کوتیشن فارسی «”» یا کاراکتر خاص استفاده شده؛ از کوتیشن انگلیسی " استفاده کن.' },
+  { re:/SyntaxError:\s*invalid syntax/i,
+    fa:'خطای نحو: دستور نامعتبر است. املای دستور، پرانتزها و کوتیشن‌ها را بررسی کن.' },
+  { re:/SyntaxError:\s*unterminated string/i,
+    fa:'خطای نحو: یک متن را باز کرده‌ای اما کوتیشن پایانی را نگذاشته‌ای.' },
+  { re:/SyntaxError/i,
+    fa:'خطای نحو: ساختار کد درست نیست. پرانتزها، کوتیشن‌ها و دونقطه‌ها را بررسی کن.' },
+  { re:/NameError:\s*name '(.+?)' is not defined/i,
+    fa:'خطای نام: متغیر یا تابع «{0}» تعریف نشده است. املای آن را بررسی کن یا قبل از استفاده تعریفش کن.' },
+  { re:/TypeError:\s*can only concatenate str/i,
+    fa:'خطای نوع: فقط متن را می‌توان به متن چسباند. برای تبدیل عدد به متن از str() استفاده کن.' },
+  { re:/TypeError:\s*unsupported operand type/i,
+    fa:'خطای نوع: نمی‌توان این دو مقدار را با هم محاسبه کرد. مثلاً جمع متن و عدد خطا می‌دهد.' },
+  { re:/TypeError/i,
+    fa:'خطای نوع: نوع داده‌ها با عملیاتی که انجام می‌دهی همخوانی ندارد.' },
+  { re:/ZeroDivisionError/i,
+    fa:'خطای تقسیم بر صفر: تقسیم بر 0 در ریاضیات و پایتون تعریف نشده است.' },
+  { re:/ValueError:\s*invalid literal for int/i,
+    fa:'خطای مقدار: int() نمی‌تواند این متن را به عدد تبدیل کند. ورودی باید فقط رقم باشد.' },
+  { re:/ValueError/i,
+    fa:'خطای مقدار: مقدار نامعتبر است. نوع داده‌ای که وارد کرده‌ای با انتظار تابع همخوانی ندارد.' },
+  { re:/IndexError:\s*list index out of range/i,
+    fa:'خطای ایندکس: به عضوی از لیست اشاره کرده‌ای که وجود ندارد. ایندکس از صفر شروع می‌شود.' },
+  { re:/KeyError:\s*'(.+?)'/i,
+    fa:'خطای کلید: کلید «{0}» در دیکشنری وجود ندارد.' },
+  { re:/AttributeError:\s*'(.+?)' object has no attribute '(.+?)'/i,
+    fa:'خطای ویژگی: شیء از نوع «{0}» ویژگی «{1}» را ندارد.' },
+  { re:/AttributeError/i,
+    fa:'خطای ویژگی: این شیء چنین ویژگی یا متدی ندارد. املای آن را بررسی کن.' },
+  { re:/ModuleNotFoundError/i,
+    fa:'خطای ماژول: این ماژول پیدا نشد. نام ماژول را بررسی کن.' },
+  { re:/EOFError/i,
+    fa:'خطای ورودی: input() منتظر ورودی بود اما ورودی وجود نداشت.' }
 ];
 
-function translateError(msg){
+function translateError(raw){
+  const text = String(raw || '');
+  const last = text.trim().split('\n').filter(Boolean).pop() || text;
+
+  let fa = 'خطایی رخ داد. متن خطا را بررسی کن و کدت را اصلاح کن.';
+
   for(const item of errorMap){
-    const m = msg.match(item.re);
+    const m = text.match(item.re) || last.match(item.re);
     if(m){
-      let fa = item.fa;
+      fa = item.fa;
       if(m[1]) fa = fa.replace('{0}', m[1]);
       if(m[2]) fa = fa.replace('{1}', m[2]);
-      return fa;
+      break;
     }
   }
-  return 'خطایی رخ داد. متن خطای بالا را بخوان و کدت را بررسی کن.';
+
+  let lineInfo = '';
+  const lm = text.match(/File "<your code>", line (\d+)/);
+  if(lm) lineInfo = ' (خط ' + toFaDigits(lm[1]) + ')';
+
+  return { fa: fa + lineInfo, tech: last };
 }
 
 /* ============================================================
-   رنگ‌آمیزی سینتکس ساده برای پاسخ
+   رنگ‌آمیزی امن پایتون (single-pass) برای نمایش پاسخ
    ============================================================ */
 function highlightPython(code){
-  const esc = code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  return esc
-    .replace(/(#.*)$/gm, '<span class="com">$1</span>')
-    .replace(/(".*?"|'.*?')/g, '<span class="str">$1</span>')
-    .replace(/\b(def|return|if|else|elif|for|while|in|import|from|try|except|print|len|sum|range|int|str|input)\b/g, '<span class="kw">$1</span>')
-    .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="num">$1</span>');
+  const esc = String(code)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;');
+
+  const re = /(#[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(def|return|if|else|elif|for|while|in|import|from|try|except|finally|print|len|sum|range|int|str|input|True|False|None|and|or|not|break|continue|pass)\b|\b(\d+(?:\.\d+)?)\b/gm;
+
+  return esc.replace(re, function(m, comment, str, kw, num){
+    if(comment !== undefined) return '<span class="com">' + comment + '</span>';
+    if(str !== undefined) return '<span class="str">' + str + '</span>';
+    if(kw !== undefined) return '<span class="kw">' + kw + '</span>';
+    if(num !== undefined) return '<span class="num">' + num + '</span>';
+    return m;
+  });
 }
 
 /* ============================================================
-   رندر درس
-   ============================================================ */
-function render(){
-  const l = lessons[idx];
-  el('title').textContent = l.title;
-  el('explain').innerHTML = l.explain;
-  el('tip').textContent = l.tip;
-  el('task').textContent = l.task;
-  el('code').value = l.starter;
-  el('output').textContent = 'خروجی برنامه اینجا نمایش داده می‌شود…';
-  el('output').className = 'output';
-  el('feedback').textContent = 'کدت را اجرا کن تا نتیجه را ببینی.';
-  el('feedback').className = 'feedback';
-  el('status').textContent = 'آماده اجرا';
-  el('status').className = 'status';
-  el('complete').disabled = !done.includes(idx);
-  el('hint').hidden = true;
-  el('answer').hidden = true;
-  el('lessonNo').textContent = `درس ${idx+1} از ${lessons.length} · Python`;
-  const p = Math.round(done.length / lessons.length * 100);
-  el('percent').textContent = p + '٪ تکمیل';
-  el('fill').style.width = p + '%';
-  el('prev').disabled = idx === 0;
-  el('next').disabled = idx === lessons.length - 1;
-  updateGutter();
-}
-
-/* ============================================================
-   شماره خطوط (گاتر)
+   شماره خطوط
    ============================================================ */
 function updateGutter(){
   const val = el('code').value;
-  const lines = val.split('\n').length;
-  let g = '';
-  for(let i = 1; i <= Math.max(lines, 1); i++) g += i + '\n';
-  el('gutter').textContent = g;
+  const lines = Math.max(val.split('\n').length, 1);
+  const arr = [];
+  for(let i = 1; i <= lines; i++) arr.push(i);
+  el('gutter').textContent = arr.join('\n');
 }
-
-/* ============================================================
-   Auto-indent هوشمند
-   ============================================================ */
-el('code').addEventListener('keydown', e => {
-  const ta = el('code');
-  if(e.key === 'Tab'){
-    e.preventDefault();
-    const s = ta.selectionStart, end = ta.selectionEnd;
-    ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(end);
-    ta.selectionStart = ta.selectionEnd = s + 4;
-    updateGutter();
-  }
-  if(e.key === 'Enter'){
-    const s = ta.selectionStart;
-    const before = ta.value.slice(0, s);
-    const line = before.split('\n').pop();
-    const indentMatch = line.match(/^(\s*)/);
-    let indent = indentMatch ? indentMatch[1] : '';
-    // اگر خط با : تمام شده، یک سطح تورفتگی اضافه کن
-    if(line.trim().endsWith(':')){
-      indent += '    ';
-    }
-    e.preventDefault();
-    const after = ta.value.slice(ta.selectionEnd);
-    ta.value = before + '\n' + indent + after;
-    const pos = before.length + 1 + indent.length;
-    ta.selectionStart = ta.selectionEnd = pos;
-    updateGutter();
-  }
-});
-el('code').addEventListener('input', updateGutter);
 
 /* ============================================================
    بارگذاری Pyodide
@@ -729,134 +793,323 @@ el('code').addEventListener('input', updateGutter);
 async function loadPython(){
   if(pyodide) return pyodide;
   if(loading) return loading;
+
   loading = (async () => {
     el('status').textContent = 'در حال آماده‌سازی موتور Python…';
     el('status').className = 'status run';
     pyodide = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/' });
+    await pyodide.runPythonAsync('import builtins\n_academy_orig_input = builtins.input');
     return pyodide;
   })();
+
   return loading;
 }
 
 /* ============================================================
-   اجرای کد
+   کد پایتون برای اجرای کد کاربر و گرفتن خروجی دقیق
    ============================================================ */
-el('run').onclick = async () => {
-  const b = el('run');
-  b.disabled = true;
-  b.textContent = 'در حال اجرا…';
-  el('status').textContent = 'در حال اجرا…';
-  el('status').className = 'status run';
-  el('output').className = 'output';
-  el('feedback').className = 'feedback';
-  el('feedback').textContent = 'لطفاً صبر کن…';
-
-  try{
-    const p = await loadPython();
-    let code = el('code').value;
-
-    // اگر درس ورودی لازم دارد، input را شبیه‌سازی می‌کنیم
-    const lesson = lessons[idx];
-    let out = [];
-    p.setStdout({ batched: s => out.push(s) });
-    p.setStderr({ batched: s => out.push('خطا: ' + s) });
-
-    // تنظیم input شبیه‌سازی‌شده
-    if(lesson.needsInput){
-      p.runPython(`import builtins\nbuiltins.input = lambda *a: "${lesson.needsInput}"`);
-    }
-
-    try{
-      await p.runPythonAsync(code);
-      let result = out.join('').trimEnd();
-      el('output').textContent = result || '(کد اجرا شد و خروجی متنی نداشت)';
-
-      if(result === lesson.expected){
-        el('status').textContent = '✓ پاسخ درست';
-        el('status').className = 'status ok';
-        el('feedback').textContent = '✓ آفرین! کدت درست است و پاسخ تمرین را تولید کرد.';
-        el('feedback').className = 'feedback ok';
-        if(!done.includes(idx)){
-          done.push(idx);
-          localStorage.setItem('academy_done_v2', JSON.stringify(done));
-        }
-        el('complete').disabled = false;
-        const pc = Math.round(done.length / lessons.length * 100);
-        el('percent').textContent = pc + '٪ تکمیل';
-        el('fill').style.width = pc + '%';
-      } else {
-        el('status').textContent = 'اجرا شد؛ پاسخ را بررسی کن';
-        el('status').className = 'status err';
-        el('feedback').textContent = '❗ کد اجرا شد، اما خروجی با پاسخ مورد انتظار یکی نیست. راهنمایی را ببین و دوباره تلاش کن.';
-        el('feedback').className = 'feedback err';
-      }
-    } catch(e){
-      const raw = String(e);
-      const fa = translateError(raw);
-      el('output').textContent = raw;
-      el('output').className = 'output err';
-      el('status').textContent = 'خطا در کد';
-      el('status').className = 'status err';
-      el('feedback').innerHTML = '❗ ' + fa;
-      el('feedback').className = 'feedback err';
-    }
-  } catch(e){
-    el('output').textContent = 'موتور Python بارگذاری نشد: ' + e;
-    el('output').className = 'output err';
-    el('status').textContent = 'خطای بارگذاری';
-    el('status').className = 'status err';
-    el('feedback').textContent = 'برای اولین بار اتصال اینترنت لازم است. صفحه را تازه‌سازی و دوباره تلاش کن.';
-    el('feedback').className = 'feedback err';
-  } finally {
-    b.disabled = false;
-    b.textContent = '▶ اجرای کد';
-  }
-};
+const CAPTURE_PY = `
+import io, sys
+_buf = io.StringIO()
+_old_stdout = sys.stdout
+sys.stdout = _buf
+try:
+    exec(compile(_user_code, "<your code>", "exec"), {})
+finally:
+    sys.stdout = _old_stdout
+_academy_output = _buf.getvalue()
+`;
 
 /* ============================================================
-   راهنما و پاسخ
+   رندر درس
    ============================================================ */
-el('hintBtn').onclick = () => {
+function render(){
   const l = lessons[idx];
-  el('hint').innerHTML = '<b>💡 راهنمایی</b>' + l.hint;
-  el('hint').hidden = false;
-};
+  if(!l) return;
 
-el('answerBtn').onclick = () => {
-  const l = lessons[idx];
-  const codeHtml = highlightPython(l.answer);
-  el('answer').innerHTML = '<b>📖 پاسخ پیشنهادی</b><pre>' + codeHtml + '</pre><div style="margin-top:8px">' + (l.answerNote || '') + '</div><div style="margin-top:8px;font-size:12px;opacity:.8">حالا خودت آن را وارد کن و اجرا کن تا یاد بگیری.</div>';
-  el('answer').hidden = false;
-};
-
-/* ============================================================
-   دکمه‌ها
-   ============================================================ */
-el('reset').onclick = () => {
-  el('code').value = lessons[idx].starter;
+  el('title').textContent = l.title;
+  el('explain').innerHTML = l.explain;
+  el('tip').textContent = l.tip;
+  el('task').textContent = l.task;
+  el('code').value = l.starter;
   updateGutter();
+
   el('output').textContent = 'خروجی برنامه اینجا نمایش داده می‌شود…';
   el('output').className = 'output';
   el('feedback').textContent = 'کدت را اجرا کن تا نتیجه را ببینی.';
   el('feedback').className = 'feedback';
   el('status').textContent = 'آماده اجرا';
   el('status').className = 'status';
-};
 
-el('prev').onclick = () => { if(idx > 0){ idx--; render(); } };
-el('next').onclick = () => { if(idx < lessons.length - 1){ idx++; render(); } };
+  el('complete').disabled = !done.includes(idx);
+  el('hint').hidden = true;
+  el('answer').hidden = true;
 
-el('complete').onclick = () => {
-  if(idx < lessons.length - 1){
-    idx++;
-    render();
-  } else {
-    el('title').textContent = '🎉 تبریک! دوره مقدماتی تمام شد';
-    el('explain').innerHTML = 'تو اولین قدم‌های Python را برداشتی و مفاهیم پایه را تمرین کردی. مرحله بعدی مسیر، مباحث تکمیلی Python و سپس Django است.';
-    el('task').textContent = 'حالا می‌توانی درس‌ها را مرور کنی یا به سراغ پروژه‌های واقعی بروی.';
-    el('complete').disabled = true;
+  el('lessonNo').textContent = `درس ${toFaDigits(idx + 1)} از ${toFaDigits(lessons.length)} · Python`;
+
+  const p = Math.min(100, Math.round(done.length / lessons.length * 100));
+  el('percent').textContent = toFaDigits(p) + '٪ تکمیل';
+  el('fill').style.width = p + '%';
+
+  el('prev').disabled = idx === 0;
+  el('next').disabled = idx === lessons.length - 1;
+}
+
+/* ============================================================
+   کپی متن
+   ============================================================ */
+async function copyText(text){
+  try {
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch(e) {}
+
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch(e) {
+    return false;
   }
-};
+}
+
+/* ============================================================
+   اتصال رویدادها
+   ============================================================ */
+function bindEvents(){
+
+  /* Auto-indent و Tab */
+  el('code').addEventListener('keydown', (e) => {
+    const ta = el('code');
+
+    if(e.key === 'Tab'){
+      e.preventDefault();
+      const s = ta.selectionStart;
+      const end = ta.selectionEnd;
+
+      if(e.shiftKey){
+        const before = ta.value.slice(0, s);
+        const lineStart = before.lastIndexOf('\n') + 1;
+        const line = before.slice(lineStart);
+        let remove = 0;
+        for(let i = 0; i < Math.min(4, line.length); i++){
+          if(line[i] === ' ') remove++;
+          else break;
+        }
+        if(remove > 0){
+          ta.value = ta.value.slice(0, lineStart) + ta.value.slice(lineStart + remove);
+          ta.selectionStart = ta.selectionEnd = Math.max(lineStart, s - remove);
+        }
+      } else {
+        ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(end);
+        ta.selectionStart = ta.selectionEnd = s + 4;
+      }
+
+      updateGutter();
+      return;
+    }
+
+    if(e.key === 'Enter'){
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const before = ta.value.slice(0, start);
+      const after = ta.value.slice(end);
+      const line = before.split('\n').pop();
+
+      let indent = (line.match(/^(\s*)/) || ['', ''])[1];
+      if(line.trim().endsWith(':')){
+        indent += '    ';
+      }
+
+      e.preventDefault();
+      ta.value = before + '\n' + indent + after;
+
+      const pos = before.length + 1 + indent.length;
+      ta.selectionStart = ta.selectionEnd = pos;
+
+      updateGutter();
+      ta.scrollTop = ta.scrollHeight;
+    }
+  });
+
+  el('code').addEventListener('input', updateGutter);
+  el('code').addEventListener('scroll', () => {
+    el('gutter').scrollTop = el('code').scrollTop;
+  });
+
+  /* راهنما */
+  el('hintBtn').onclick = () => {
+    const l = lessons[idx];
+    el('hint').innerHTML = '<b>💡 راهنمایی</b>' + l.hint;
+    el('hint').hidden = false;
+  };
+
+  /* نمایش پاسخ */
+  el('answerBtn').onclick = () => {
+    const l = lessons[idx];
+    el('answerCode').innerHTML = highlightPython(l.answer);
+    el('answerNote').innerHTML = l.answerNote || '';
+    el('answer').hidden = false;
+  };
+
+  /* کپی پاسخ */
+  el('copyAnswer').onclick = async () => {
+    const text = lessons[idx].answer;
+    const ok = await copyText(text);
+    if(ok){
+      el('feedback').textContent = '✓ پاسخ در کلیپ‌بورد کپی شد. حالا در ویرایشگر Paste کن.';
+      el('feedback').className = 'feedback ok';
+    } else {
+      el('feedback').textContent = 'کپی خودکار ممکن نشد. متن پاسخ را دستی انتخاب و کپی کن.';
+      el('feedback').className = 'feedback err';
+    }
+  };
+
+  /* درج پاسخ در ویرایشگر */
+  el('insertAnswer').onclick = () => {
+    el('code').value = lessons[idx].answer;
+    updateGutter();
+    el('code').focus();
+    el('feedback').textContent = 'پاسخ در ویرایشگر قرار گرفت. حالا دکمه «اجرای کد» را بزن.';
+    el('feedback').className = 'feedback';
+  };
+
+  /* بازنشانی */
+  el('reset').onclick = () => {
+    el('code').value = lessons[idx].starter;
+    updateGutter();
+    el('output').textContent = 'خروجی برنامه اینجا نمایش داده می‌شود…';
+    el('output').className = 'output';
+    el('feedback').textContent = 'کدت را اجرا کن تا نتیجه را ببینی.';
+    el('feedback').className = 'feedback';
+    el('status').textContent = 'آماده اجرا';
+    el('status').className = 'status';
+  };
+
+  /* درس قبل و بعد */
+  el('prev').onclick = () => {
+    if(idx > 0){ idx--; render(); }
+  };
+  el('next').onclick = () => {
+    if(idx < lessons.length - 1){ idx++; render(); }
+  };
+
+  /* تکمیل درس */
+  el('complete').onclick = () => {
+    if(idx < lessons.length - 1){
+      idx++;
+      render();
+    } else {
+      el('title').textContent = '🎉 تبریک! دوره تمام شد';
+      el('explain').innerHTML = 'تو مسیر را کامل کردی و مفاهیم پایه را تمرین کردی. می‌توانی درس‌ها را مرور کنی یا با فایل <code>extra-lessons.js</code> درس‌های جدید اضافه کنی.';
+      el('tip').textContent = 'برای ادامهٔ مسیر، می‌توانی درس‌های جدید را به فایل extra-lessons.js اضافه کنی.';
+      el('task').textContent = 'حالا می‌توانی کدهای بیشتری تمرین کنی.';
+      el('hint').hidden = true;
+      el('answer').hidden = true;
+      el('complete').disabled = true;
+    }
+  };
+
+  /* اجرای کد */
+  el('run').onclick = async () => {
+    const b = el('run');
+    b.disabled = true;
+    b.textContent = 'در حال اجرا…';
+
+    el('status').textContent = 'در حال اجرا…';
+    el('status').className = 'status run';
+    el('output').className = 'output';
+    el('feedback').className = 'feedback';
+    el('feedback').textContent = 'لطفاً صبر کن…';
+
+    try {
+      const p = await loadPython();
+      const lesson = lessons[idx];
+      const code = el('code').value;
+
+      /* ورودی آزمایشی */
+      if(lesson.needsInput){
+        p.globals.set('_academy_input_value', String(lesson.needsInput));
+        await p.runPythonAsync('import builtins\nbuiltins.input = lambda *a, **k: _academy_input_value');
+      } else {
+        await p.runPythonAsync('import builtins\nbuiltins.input = _academy_orig_input');
+      }
+
+      p.globals.set('_user_code', code);
+      await p.runPythonAsync(CAPTURE_PY);
+
+      let outVal = p.globals.get('_academy_output');
+      let result = '';
+      if(outVal !== undefined && outVal !== null){
+        result = (typeof outVal === 'string') ? outVal : outVal.toString();
+        if(typeof outVal !== 'string' && outVal.destroy) outVal.destroy();
+      }
+
+      result = result.replace(/\r\n/g,'\n').replace(/\n+$/,'');
+
+      el('output').textContent = result || '(کد اجرا شد و خروجی متنی نداشت)';
+
+      if(isCorrect(lesson, result)){
+        el('status').textContent = '✓ پاسخ درست';
+        el('status').className = 'status ok';
+        el('feedback').textContent = '✓ آفرین! خروجی کدت درست است.';
+        el('feedback').className = 'feedback ok';
+
+        if(!done.includes(idx)){
+          done.push(idx);
+          localStorage.setItem('academy_done_v2', JSON.stringify(done));
+        }
+
+        el('complete').disabled = false;
+
+        const pc = Math.min(100, Math.round(done.length / lessons.length * 100));
+        el('percent').textContent = toFaDigits(pc) + '٪ تکمیل';
+        el('fill').style.width = pc + '%';
+
+      } else {
+        el('status').textContent = 'اجرا شد؛ خروجی را بررسی کن';
+        el('status').className = 'status err';
+        el('feedback').textContent = '❗ کد اجرا شد، اما خروجی با پاسخ مورد انتظار یکی نیست. راهنمایی را ببین و دوباره تلاش کن.';
+        el('feedback').className = 'feedback err';
+      }
+
+    } catch(e){
+      if(!pyodide){
+        el('output').textContent = 'موتور Python بارگذاری نشد. برای اولین بار به اینترنت نیاز است؛ صفحه را رفرش کن و دوباره امتحان کن.';
+        el('output').className = 'output err';
+        el('status').textContent = 'خطای بارگذاری';
+        el('status').className = 'status err';
+        el('feedback').textContent = 'برای اولین بار اتصال اینترنت لازم است. صفحه را تازه‌سازی و دوباره تلاش کن.';
+        el('feedback').className = 'feedback err';
+      } else {
+        const raw = String(e);
+        const info = translateError(raw);
+
+        el('output').textContent = 'خطا: ' + info.fa;
+        el('output').className = 'output err';
+        el('status').textContent = 'خطا در کد';
+        el('status').className = 'status err';
+        el('feedback').innerHTML =
+          '❗ ' + escapeHtml(info.fa) +
+          (info.tech ? '<br><span style="opacity:.65;font-size:11px">جزئیات فنی: ' + escapeHtml(info.tech) + '</span>' : '');
+        el('feedback').className = 'feedback err';
+      }
+    } finally {
+      b.disabled = false;
+      b.textContent = '▶ اجرای کد';
+    }
+  };
+}
 
 /* ============================================================
    وضعیت شبکه
@@ -867,25 +1120,38 @@ function net(){
     n.textContent = 'آنلاین';
     n.className = 'badge';
   } else {
-    n.textContent = 'آفلاین · پوسته ذخیره‌شده';
+    n.textContent = 'آفلاین';
     n.className = 'badge off';
   }
 }
-addEventListener('online', net);
-addEventListener('offline', net);
-net();
 
 /* ============================================================
-   Service Worker
+   شروع برنامه
    ============================================================ */
-if('serviceWorker' in navigator){
-  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+async function init(){
+  // درس‌های اضافی اختیاری از فایل extra-lessons.js
+  try {
+    await import('./extra-lessons.js');
+  } catch(e) {
+    // فایل اختیاری است؛ اگر نبود، برنامه عادی کار می‌کند.
+  }
+
+  const extra = Array.isArray(window.EXTRA_LESSONS) ? window.EXTRA_LESSONS : [];
+  lessons = [...BASE_LESSONS, ...extra];
+
+  if(!lessons.length) lessons = BASE_LESSONS;
+
+  done = done.filter(i => Number.isInteger(i) && i >= 0 && i < lessons.length);
+
+  bindEvents();
+  render();
+  net();
+
+  addEventListener('online', net);
+  addEventListener('offline', net);
 }
 
-/* ============================================================
-   شروع
-   ============================================================ */
-render();
+init();
 </script>
 </body>
 </html>
