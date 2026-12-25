@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#0f172a">
 <meta name="description" content="آکادمی حرفه‌ای یادگیری برنامه‌نویسی از صفر تا پروژه واقعی">
 <title>آکادمی کدنویسی | از صفر تا پروژه</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
 
@@ -138,10 +142,10 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
   font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.9;
   overflow-x:auto;color:#e2edff;border:1px solid rgba(255,255,255,.06);
 }
-.answer pre .kw{color:#c792ea}
-.answer pre .str{color:#c3e88d}
-.answer pre .num{color:#f78c6c}
-.answer pre .com{color:#5c6b8a}
+.answer pre .kw{color:#ff79c6}
+.answer pre .str{color:#f1fa8c}
+.answer pre .num{color:#bd93f9}
+.answer pre .com{color:#6272a4}
 #answerNote{font-size:12px;line-height:2;margin-top:8px;color:#b9f5d8}
 
 .editor{
@@ -161,29 +165,42 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
 .dots i:nth-child(2){background:#febc2e}
 .dots i:nth-child(3){background:#28c840}
 
-.code-wrap{position:relative;display:flex;align-items:stretch;direction:ltr}
-.gutter{
-  user-select:none;
-  padding:14px 10px 14px 12px;
-  text-align:right;
-  color:#3d4a63;
-  font:13.5px/1.85 'JetBrains Mono',monospace;
-  background:rgba(255,255,255,.015);
-  border-right:1px solid rgba(255,255,255,.05);
-  min-width:40px;
-  white-space:pre;
-  direction:ltr;
-  overflow:hidden;
-}
 .editor textarea{
-  flex:1;width:100%;min-height:170px;resize:vertical;
-  border:0;outline:0;background:transparent;color:#e2edff;
+  width:100%;min-height:210px;resize:vertical;
+  border:0;outline:0;background:#0a1020;color:#e2edff;
   padding:14px;direction:ltr;text-align:left;
   font:13.5px/1.85 'JetBrains Mono',Consolas,monospace;
   tab-size:4;caret-color:var(--blue);
   white-space:pre;overflow:auto;
 }
 .editor textarea::placeholder{color:#3d4a63}
+
+/* CodeMirror theme customization */
+.editor .CodeMirror{
+  height:210px;
+  direction:ltr;
+  text-align:left;
+  font-family:'JetBrains Mono',Consolas,monospace;
+  font-size:13.5px;
+  line-height:1.85;
+  background:#0a1020 !important;
+  color:#e2edff;
+}
+.cm-s-dracula.CodeMirror, .cm-s-dracula .CodeMirror-gutters{
+  background-color:#0a1020 !important;
+  border-color:rgba(255,255,255,.06) !important;
+}
+.cm-s-dracula .CodeMirror-linenumber{color:#4b5a78 !important}
+.cm-s-dracula .CodeMirror-cursor{border-left:2px solid var(--blue) !important}
+.cm-s-dracula .cm-keyword{color:#ff79c6 !important}
+.cm-s-dracula .cm-string{color:#f1fa8c !important}
+.cm-s-dracula .cm-number{color:#bd93f9 !important}
+.cm-s-dracula .cm-comment{color:#6272a4 !important}
+.cm-s-dracula .cm-builtin{color:#8be9fd !important}
+.cm-s-dracula .cm-def{color:#50fa7b !important}
+.cm-s-dracula .cm-variable{color:#f8f8f2 !important}
+.cm-s-dracula .cm-operator{color:#ff79c6 !important}
+.cm-s-dracula .CodeMirror-selected{background:rgba(108,140,255,.25) !important}
 
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btn{
@@ -309,10 +326,7 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
         <span>Python Editor</span>
         <div class="dots"><i></i><i></i><i></i></div>
       </div>
-      <div class="code-wrap">
-        <div class="gutter" id="gutter">1</div>
-        <textarea id="code" dir="ltr" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="کدت را اینجا بنویس..."></textarea>
-      </div>
+      <textarea id="code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="کدت را اینجا بنویس..."></textarea>
     </div>
     <div class="actions">
       <button class="btn primary" id="run">▶ اجرای کد</button>
@@ -333,296 +347,12 @@ main{max-width:960px;margin:auto;padding:22px 16px 60px}
 </main>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+
 <script>
 /* ============================================================
-   درس‌های پایه
-   برای درس جدید، فایل extra-lessons.js را بساز (پایین‌تر توضیح داده شده)
-   ============================================================ */
-const BASE_LESSONS = [
-  {
-    title:"اولین دستور: print",
-    explain:'برنامه‌نویسی یعنی دستور دادن به کامپیوتر. دستور <code>print()</code> برای نمایش نوشته یا نتیجه است. نمونه: <code>print("سلام")</code>',
-    tip:'متن را داخل کوتیشن " " می‌گذاریم. پرانتزها هم بخشی از دستور هستند.',
-    task:'کدی بنویس که دقیقاً عبارت «سلام مرتضی» را نمایش بدهد.',
-    starter:'# اولین کد من\n',
-    hint:'دستور <code>print()</code> هر چیزی که داخل پرانتزش بگذاری را روی صفحه نمایش می‌دهد. برای متن، آن را داخل کوتیشن قرار بده.',
-    answer:'print("سلام مرتضی")',
-    answerNote:'خط اول: print برای چاپ. داخل پرانتز یک متن (string) قرار گرفته که با " " احاطه شده است.',
-    expected:'سلام مرتضی'
-  },
-  {
-    title:"متن و عدد",
-    explain:'عدد را مستقیم می‌نویسیم، اما متن باید داخل کوتیشن باشد. <code>print(25)</code> عدد را نمایش می‌دهد و <code>print("Python")</code> یک نوشته را.',
-    tip:'عدد برای محاسبه است؛ متن برای نوشته‌هاست.',
-    task:'عدد 1405 را در خط اول و کلمه Python را در خط دوم نمایش بده.',
-    starter:'# دو خروجی جداگانه\n',
-    hint:'هر <code>print()</code> یک خط خروجی تولید می‌کند. برای عدد از کوتیشن استفاده نکن، اما برای متن لازم است.',
-    answer:'print(1405)\nprint("Python")',
-    answerNote:'خط اول عدد 1405 را بدون کوتیشن چاپ می‌کند. خط دوم متن Python را با کوتیشن چاپ می‌کند.',
-    expected:'1405\nPython'
-  },
-  {
-    title:"متغیر؛ جعبه اطلاعات",
-    explain:'متغیر نامی برای نگهداری اطلاعات است. <code>name = "Ali"</code> یعنی متن Ali را در متغیری به نام name ذخیره کن. سپس <code>print(name)</code> آن را نشان می‌دهد.',
-    tip:'علامت = در اینجا یعنی مقدار سمت راست را در نام سمت چپ ذخیره کن.',
-    task:'متغیری به نام city بساز، مقدارش را Yazd بگذار و آن را چاپ کن.',
-    starter:'# متغیر شهر\n',
-    hint:'متغیر با علامت <code>=</code> تعریف می‌شود. نام متغیر سمت چپ و مقدار سمت راست قرار می‌گیرد. برای چاپ متغیر، نامش را داخل <code>print()</code> بگذار (بدون کوتیشن).',
-    answer:'city = "Yazd"\nprint(city)',
-    answerNote:'خط اول متغیر city را با مقدار "Yazd" می‌سازد. خط دوم مقدار ذخیره‌شده در city را چاپ می‌کند.',
-    expected:'Yazd'
-  },
-  {
-    title:"محاسبه با پایتون",
-    explain:'پایتون مثل ماشین‌حساب جمع <code>+</code>، تفریق <code>-</code>، ضرب <code>*</code> و تقسیم <code>/</code> را انجام می‌دهد.',
-    tip:'برای ضرب از ستاره * استفاده می‌کنیم، نه ×.',
-    task:'حاصل جمع 25 و 17 را محاسبه و نمایش بده.',
-    starter:'# ماشین حساب کوچک\n',
-    hint:'عملگر جمع <code>+</code> دو عدد را با هم جمع می‌کند. می‌توانی نتیجه را مستقیم داخل <code>print()</code> قرار دهی.',
-    answer:'print(25 + 17)',
-    answerNote:'پایتون ابتدا 25 + 17 را محاسبه می‌کند (نتیجه 42) و سپس print آن را چاپ می‌کند.',
-    expected:'42'
-  },
-  {
-    title:"متغیر و محاسبه",
-    explain:'می‌توانیم نتیجه محاسبه را در متغیر ذخیره کنیم و بعداً استفاده کنیم. <code>total = 10 + 5</code> نتیجه را در total نگه می‌دارد.',
-    tip:'متغیرها می‌توانند مقدارشان را تغییر دهند.',
-    task:'متغیری به نام name بساز، مقدار Morteza را در آن بگذار و چاپ کن.',
-    starter:'# نام را ذخیره کن\n',
-    hint:'ابتدا متغیر را با <code>=</code> تعریف کن، سپس نام متغیر را داخل <code>print()</code> قرار بده.',
-    answer:'name = "Morteza"\nprint(name)',
-    answerNote:'خط اول متغیر name را می‌سازد. خط دوم مقدار آن را چاپ می‌کند.',
-    expected:'Morteza'
-  },
-  {
-    title:"تصمیم‌گیری با if",
-    explain:'برای تصمیم‌گیری از <code>if</code> استفاده می‌کنیم. بعد از شرط دونقطه می‌آید و دستور داخل شرط باید تورفته باشد.',
-    tip:'تورفتگی در پایتون مهم است؛ معمولاً چهار فاصله می‌گذاریم.',
-    task:'score را برابر 20 قرار بده. اگر score بزرگ‌تر یا مساوی 10 بود، «قبولی» را چاپ کن.',
-    starter:'# شرط قبولی\n',
-    hint:'عملگر <code>>=</code> یعنی بزرگ‌تر یا مساوی. بعد از شرط <code>:</code> بگذار و در خط بعد با تورفتگی دستور را بنویس.',
-    answer:'score = 20\nif score >= 10:\n    print("قبولی")',
-    answerNote:'خط اول متغیر score را 20 می‌کند. خط دوم شرط را بررسی می‌کند. خط سوم (با تورفتگی) فقط اگر شرط درست باشد اجرا می‌شود.',
-    expected:'قبولی'
-  },
-  {
-    title:"if و else",
-    explain:'وقتی شرط درست نباشد، <code>else</code> اجرا می‌شود. <code>if ...: ... else: ...</code> یعنی «اگر ... وگرنه ...».',
-    tip:'else هیچ شرطی ندارد و همیشه بعد از if می‌آید.',
-    task:'age را برابر 15 بگذار. اگر age بزرگ‌تر یا مساوی 18 بود «بزرگسال» و در غیر این صورت «نوجوان» را چاپ کن.',
-    starter:'# بررسی سن\n',
-    hint:'<code>else:</code> بدون شرط است و دستور داخلش وقتی اجرا می‌شود که شرط <code>if</code> برقرار نباشد. هر دو دستور باید تورفتگی داشته باشند.',
-    answer:'age = 15\nif age >= 18:\n    print("بزرگسال")\nelse:\n    print("نوجوان")',
-    answerNote:'چون 15 >= 18 نادرست است، پایتون به بخش else می‌رود و «نوجوان» را چاپ می‌کند.',
-    expected:'نوجوان'
-  },
-  {
-    title:"تکرار با حلقه for",
-    explain:'حلقه کاری را تکرار می‌کند. <code>for n in range(1, 4):</code> همراه با <code>print(n)</code> اعداد ۱ تا ۳ را نمایش می‌دهد.',
-    tip:'عدد انتهایی range در خروجی نمی‌آید؛ برای نمایش ۳، پایان را ۴ می‌نویسیم.',
-    task:'با حلقه for اعداد 1 تا 3 را در سه خط نمایش بده.',
-    starter:'# سه عدد با حلقه\n',
-    hint:'<code>range(1, 4)</code> اعداد 1، 2، 3 را تولید می‌کند. متغیر حلقه را داخل <code>print()</code> بگذار.',
-    answer:'for n in range(1, 4):\n    print(n)',
-    answerNote:'حلقه سه بار اجرا می‌شود: n=1، n=2، n=3. هر بار print(n) عدد را در یک خط چاپ می‌کند.',
-    expected:'1\n2\n3'
-  },
-  {
-    title:"حلقه و جمع",
-    explain:'می‌توانیم داخل حلقه محاسبه انجام دهیم. متغیری به نام total بساز و در هر دور حلقه مقداری به آن اضافه کن.',
-    tip:'<code>total += n</code> یعنی total = total + n.',
-    task:'با حلقه for، حاصل جمع اعداد 1 تا 5 را محاسبه و چاپ کن (نتیجه باید 15 باشد).',
-    starter:'# جمع اعداد 1 تا 5\ntotal = 0\n',
-    hint:'یک متغیر جمع (مثلاً total) بساز که از صفر شروع شود. داخل حلقه هر عدد را به آن اضافه کن. در پایان total را چاپ کن.',
-    answer:'total = 0\nfor n in range(1, 6):\n    total += n\nprint(total)',
-    answerNote:'total از 0 شروع می‌شود. حلقه اعداد 1 تا 5 را اضافه می‌کند: 0+1+2+3+4+5 = 15. سپس 15 چاپ می‌شود.',
-    expected:'15'
-  },
-  {
-    title:"لیست؛ چند داده کنار هم",
-    explain:'لیست چند مقدار را کنار هم نگه می‌دارد. نمونه: <code>fruits = ["apple", "banana"]</code> و برای نمایش آن <code>print(fruits)</code>.',
-    tip:'شماره‌گذاری اعضای لیست از صفر شروع می‌شود.',
-    task:'لیستی به نام fruits بساز که apple و banana داشته باشد و کل لیست را چاپ کن.',
-    starter:'# فهرست میوه‌ها\n',
-    hint:'لیست با براکت <code>[ ]</code> ساخته می‌شود و اعضا با کاما جدا می‌شوند. برای چاپ کل لیست، نام متغیر را داخل <code>print()</code> بگذار.',
-    answer:'fruits = ["apple", "banana"]\nprint(fruits)',
-    answerNote:'لیست با [] ساخته می‌شود. print(fruits) کل لیست را با فرمت پایتون چاپ می‌کند.',
-    expected:"['apple', 'banana']"
-  },
-  {
-    title:"دسترسی به اعضای لیست",
-    explain:'برای دسترسی به یک عضو لیست از ایندکس استفاده می‌کنیم. <code>fruits[0]</code> اولین عضو و <code>fruits[1]</code> دومین عضو است.',
-    tip:'ایندکس از صفر شروع می‌شود؛ پس اولین عضو ایندکس 0 دارد.',
-    task:'لیستی به نام nums با مقادیر 10، 20، 30 بساز و فقط عضو دوم (20) را چاپ کن.',
-    starter:'# عضو دوم لیست\n',
-    hint:'برای دسترسی به عضو دوم از ایندکس <code>1</code> استفاده کن (چون از صفر شروع می‌شود).',
-    answer:'nums = [10, 20, 30]\nprint(nums[1])',
-    answerNote:'nums[1] به دومین عضو لیست اشاره می‌کند که مقدارش 20 است.',
-    expected:'20'
-  },
-  {
-    title:"حلقه روی لیست",
-    explain:'می‌توانیم روی اعضای لیست حلقه بزنیم: <code>for item in list:</code> هر بار یکی از اعضا را در item قرار می‌دهد.',
-    tip:'این روش برای پردازش همه اعضای لیست بسیار رایج است.',
-    task:'لیستی به نام colors با مقادیر red، green، blue بساز و هر رنگ را در یک خط چاپ کن.',
-    starter:'# چاپ رنگ‌ها\n',
-    hint:'با <code>for color in colors:</code> روی لیست حلقه بزن و داخل حلقه <code>print(color)</code> را قرار بده.',
-    answer:'colors = ["red", "green", "blue"]\nfor color in colors:\n    print(color)',
-    answerNote:'حلقه سه بار اجرا می‌شود و هر بار یکی از رنگ‌ها را چاپ می‌کند.',
-    expected:'red\ngreen\nblue'
-  },
-  {
-    title:"تابع؛ دستور قابل استفاده دوباره",
-    explain:'تابع مجموعه‌ای از دستورهاست که نام دارد. با <code>def</code> تابع را تعریف می‌کنیم و با نوشتن نامش آن را اجرا می‌کنیم.',
-    tip:'بدنه تابع باید با چهار فاصله از ابتدای خط جلوتر باشد.',
-    task:'تابعی به نام welcome بساز که «خوش آمدی» را چاپ کند و سپس آن را اجرا کن.',
-    starter:'# تابع خوشامدگویی\n',
-    hint:'تعریف تابع با <code>def</code> شروع می‌شود. بعد از نام تابع پرانتز و دونقطه. دستور داخل تابع تورفتگی دارد. برای اجرا، نام تابع را با پرانتز بنویس.',
-    answer:'def welcome():\n    print("خوش آمدی")\n\nwelcome()',
-    answerNote:'خطوط 1-2 تابع را تعریف می‌کنند (فقط تعریف، اجرا نمی‌شود). خط 4 تابع را اجرا می‌کند و print داخلش اجرا می‌شود.',
-    expected:'خوش آمدی'
-  },
-  {
-    title:"تابع با پارامتر",
-    explain:'تابع می‌تواند ورودی بگیرد. <code>def greet(name):</code> تابعی است که یک نام می‌گیرد و با آن کار می‌کند.',
-    tip:'پارامتر داخل پرانتز تعریف تابع قرار می‌گیرد.',
-    task:'تابعی به نام greet بساز که یک نام بگیرد و «سلام» + آن نام را چاپ کند. سپس greet("Ali") را صدا بزن.',
-    starter:'# تابع با پارامتر\n',
-    hint:'پارامتر را داخل پرانتز تعریف تابع قرار بده. داخل تابع می‌توانی از پارامتر استفاده کنی. برای ترکیب متن و متغیر از <code>+</code> استفاده کن.',
-    answer:'def greet(name):\n    print("سلام " + name)\n\ngreet("Ali")',
-    answerNote:'تابع greet پارامتر name را می‌گیرد. وقتی greet("Ali") صدا زده می‌شود، name برابر "Ali" می‌شود و «سلام Ali» چاپ می‌شود.',
-    expected:'سلام Ali'
-  },
-  {
-    title:"تابع با return",
-    explain:'تابع می‌تواند نتیجه را برگرداند. <code>return</code> مقدار را از تابع خارج می‌کند تا بتوانیم از آن استفاده کنیم.',
-    tip:'تفاوت print و return: print نمایش می‌دهد، return مقدار را برمی‌گرداند.',
-    task:'تابعی به نام add بساز که دو عدد بگیرد و حاصل جمعشان را برگرداند. سپس <code>print(add(3, 4))</code> را اجرا کن (نتیجه 7).',
-    starter:'# تابع جمع با return\n',
-    hint:'با <code>return</code> نتیجه را از تابع خارج کن. سپس تابع را داخل <code>print()</code> صدا بزن تا نتیجه چاپ شود.',
-    answer:'def add(a, b):\n    return a + b\n\nprint(add(3, 4))',
-    answerNote:'add(3, 4) مقدار 7 را برمی‌گرداند. print آن را چاپ می‌کند.',
-    expected:'7'
-  },
-  {
-    title:"دیکشنری؛ داده‌های کلید-مقدار",
-    explain:'دیکشنری داده‌ها را به صورت کلید:مقدار نگه می‌دارد. <code>person = {"name": "Ali", "age": 25}</code> و دسترسی با <code>person["name"]</code>.',
-    tip:'کلیدها معمولاً متن هستند و باید یکتا باشند.',
-    task:'دیکشنری‌ای به نام person بساز با کلید name مقدار Ali و کلید age مقدار 25. سپس مقدار name را چاپ کن.',
-    starter:'# دیکشنری شخص\n',
-    hint:'دیکشنری با <code>{ }</code> ساخته می‌شود و جفت‌های کلید:مقدار با کاما جدا می‌شوند. برای دسترسی به یک مقدار از <code>person["key"]</code> استفاده کن.',
-    answer:'person = {"name": "Ali", "age": 25}\nprint(person["name"])',
-    answerNote:'دیکشنری با {} ساخته می‌شود. person["name"] مقدار "Ali" را برمی‌گرداند.',
-    expected:'Ali'
-  },
-  {
-    title:"ترکیب شرط و حلقه",
-    explain:'می‌توانیم داخل حلقه شرط بگذاریم. مثلاً فقط اعداد زوج را چاپ کنیم.',
-    tip:'عملگر <code>%</code> باقیمانده تقسیم را می‌دهد. <code>n % 2 == 0</code> یعنی زوج است.',
-    task:'با حلقه for، اعداد زوج بین 1 تا 10 را چاپ کن (نتیجه: 2، 4، 6، 8، 10 هر کدام در یک خط).',
-    starter:'# اعداد زوج\n',
-    hint:'داخل حلقه شرط بگذار که بررسی کند عدد زوج است یا نه. از عملگر <code>%</code> استفاده کن. اگر شرط درست بود، عدد را چاپ کن.',
-    answer:'for n in range(1, 11):\n    if n % 2 == 0:\n        print(n)',
-    answerNote:'حلقه 1 تا 10 را می‌گردد. شرط n % 2 == 0 فقط برای اعداد زوج درست است. فقط همان‌ها چاپ می‌شوند.',
-    expected:'2\n4\n6\n8\n10'
-  },
-  {
-    title:"مدیریت خطا با try/except",
-    explain:'گاهی کد خطا می‌دهد. با <code>try/except</code> می‌توانیم خطا را مدیریت کنیم و برنامه متوقف نشود.',
-    tip:'کد مشکوک را در try و راه‌حل خطا را در except قرار می‌دهیم.',
-    task:'کدی بنویس که 10 را بر 0 تقسیم کند اما خطا ندهد و به جای آن «خطا رخ داد» را چاپ کند.',
-    starter:'# مدیریت خطا\n',
-    hint:'کد تقسیم را داخل <code>try:</code> قرار بده. در <code>except:</code> پیام مناسب را چاپ کن.',
-    answer:'try:\n    result = 10 / 0\n    print(result)\nexcept:\n    print("خطا رخ داد")',
-    answerNote:'تقسیم بر صفر خطای ZeroDivisionError می‌دهد. except آن را می‌گیرد و پیام چاپ می‌کند.',
-    expected:'خطا رخ داد'
-  },
-  {
-    title:"خواندن ورودی کاربر با input",
-    explain:'با <code>input()</code> می‌توان از کاربر ورودی گرفت. خروجی input همیشه متن است؛ برای عدد باید تبدیل کنیم.',
-    tip:'<code>int(input())</code> متن را به عدد تبدیل می‌کند.',
-    task:'با input یک عدد بگیر و آن را به عدد تبدیل کن، سپس مربع آن را چاپ کن. (در محیط ما ورودی آزمایشی «5» در نظر گرفته می‌شود.)',
-    starter:'# ورودی و مربع\n',
-    hint:'<code>input()</code> مقدار را به صورت متن برمی‌گرداند. برای محاسبه ریاضی باید با <code>int()</code> به عدد تبدیلش کنی. مربع یعنی عدد ضرب در خودش.',
-    answer:'n = int(input())\nprint(n * n)',
-    answerNote:'input() مقدار را می‌خواند، int آن را به عدد تبدیل می‌کند. n * n مربع را محاسبه و چاپ می‌کند.',
-    expected:'25',
-    needsInput:'5'
-  },
-  {
-    title:"کار با رشته",
-    explain:'رشته‌ها (متن) توابع مفیدی دارند. <code>len(s)</code> طول رشته و <code>s.upper()</code> حروف را بزرگ می‌کند.',
-    tip:'رشته‌ها قابل تغییر نیستند اما متدهای زیادی دارند.',
-    task:'رشته‌ای به نام text با مقدار «hello» بساز و تعداد کاراکترهای آن را چاپ کن (نتیجه 5).',
-    starter:'# طول رشته\n',
-    hint:'تابع <code>len()</code> طول هر شیء (از جمله رشته) را برمی‌گرداند. آن را داخل <code>print()</code> قرار بده.',
-    answer:'text = "hello"\nprint(len(text))',
-    answerNote:'len("hello") تعداد کاراکترهای رشته را برمی‌گرداند که 5 است.',
-    expected:'5'
-  },
-  {
-    title:"حلقه while",
-    explain:'حلقه while تا وقتی شرط برقرار است تکرار می‌شود. <code>while n < 5:</code> تا وقتی n کمتر از 5 باشد اجرا می‌شود.',
-    tip:'مراقب باش شرط پایان داشته باشد وگرنه حلقه بی‌نهایت می‌شود.',
-    task:'با حلقه while اعداد 1 تا 3 را چاپ کن.',
-    starter:'# حلقه while\nn = 1\n',
-    hint:'یک متغیر شمارنده بساز. در حلقه <code>while</code> شرط پایان بگذار و در هر دور شمارنده را افزایش بده تا حلقه تمام شود.',
-    answer:'n = 1\nwhile n <= 3:\n    print(n)\n    n += 1',
-    answerNote:'n از 1 شروع می‌شود. تا وقتی n<=3 باشد چاپ و افزایش می‌یابد. وقتی n=4 شد حلقه تمام می‌شود.',
-    expected:'1\n2\n3'
-  },
-  {
-    title:"پروژه کوچک: میانگین",
-    explain:'می‌توانیم چند عدد را در لیست ذخیره و میانگینشان را حساب کنیم. <code>sum()</code> جمع و <code>len()</code> تعداد را می‌دهد.',
-    tip:'میانگین = جمع اعداد ÷ تعداد اعداد.',
-    task:'لیستی به نام scores با مقادیر 10، 20، 30 بساز و میانگین آن را چاپ کن (نتیجه 20.0).',
-    starter:'# میانگین نمرات\n',
-    hint:'جمع لیست را با <code>sum()</code> و تعداد اعضا را با <code>len()</code> بگیر. سپس جمع را بر تعداد تقسیم کن و چاپ کن.',
-    answer:'scores = [10, 20, 30]\nprint(sum(scores) / len(scores))',
-    answerNote:'sum(scores)=60 و len(scores)=3. تقسیم 60/3 = 20.0 می‌شود که چاپ می‌شود.',
-    expected:'20.0'
-  },
-  {
-    title:"پروژه کوچک: ماشین حساب جمع",
-    explain:'در این پروژه متغیر، عدد و جمع را کنار هم می‌گذاریم. پروژه‌های واقعی از ترکیب همین مفاهیم ساخته می‌شوند.',
-    tip:'کد را مرحله‌به‌مرحله بنویس؛ لازم نیست همه چیز را حفظ کنی.',
-    task:'دو متغیر a و b بساز؛ مقدارشان 12 و 8 باشد و حاصل جمع را چاپ کن.',
-    starter:'# ماشین حساب من\n',
-    hint:'دو متغیر تعریف کن. در <code>print()</code> آن‌ها را با هم جمع کن.',
-    answer:'a = 12\nb = 8\nprint(a + b)',
-    answerNote:'a=12 و b=8. print(a+b) جمع 20 را چاپ می‌کند.',
-    expected:'20'
-  },
-  {
-    title:"پروژه نهایی: شمارش حروف",
-    explain:'در این پروژه ترکیبی از حلقه، شرط، رشته و شمارنده را به کار می‌بریم. یک پروژه واقعی کوچک!',
-    tip:'شمارنده متغیری است که از صفر شروع می‌شود و هر بار یک واحد اضافه می‌گیرد.',
-    task:'رشته‌ای به نام text با مقدار «banana» بساز و تعداد حروف «a» را در آن بشمار و چاپ کن (نتیجه 3).',
-    starter:'# شمارش حرف a\ntext = "banana"\ncount = 0\n',
-    hint:'با <code>for ch in text:</code> روی کاراکترهای رشته حلقه بزن. داخل حلقه اگر کاراکتر برابر "a" بود، شمارنده را یک واحد افزایش بده. در پایان شمارنده را چاپ کن.',
-    answer:'text = "banana"\ncount = 0\nfor ch in text:\n    if ch == "a":\n        count += 1\nprint(count)',
-    answerNote:'حلقه روی هر 6 کاراکتر banana می‌گردد. هر بار که ch == "a" باشد، count افزایش می‌یابد. در نهایت 3 چاپ می‌شود.',
-    expected:'3'
-  }
-];
-
-/* ============================================================
-   وضعیت برنامه
-   ============================================================ */
-let lessons = [];
-let idx = 0;
-let pyodide = null;
-let loading = null;
-let done = [];
-try {
-  done = JSON.parse(localStorage.getItem('academy_done_v2') || '[]');
-  if(!Array.isArray(done)) done = [];
-} catch(e) { done = []; }
-
-const el = id => document.getElementById(id);
-
-/* ============================================================
-   ابزارهای نمایش
+   ابزارهای کمکی اعتبارسنجی مفهومی
    ============================================================ */
 function toFaDigits(v){
   return String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
@@ -633,54 +363,538 @@ function escapeHtml(s){
     .replace(/</g,'&lt;')
     .replace(/>/g,'&gt;');
 }
-
-/* ============================================================
-   نرمال‌سازی خروجی برای مقایسهٔ انعطاف‌پذیر
-   ============================================================ */
 function normalizeText(s){
   let t = String(s ?? '');
   t = t.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
-
-  // تبدیل اعداد فارسی و عربی به انگلیسی
   t = t.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
   t = t.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
-
-  // یکسان‌سازی حروف عربی/فارسی
   t = t.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ');
-
-  // یکسان‌سازی کوتیشن‌ها
   t = t.replace(/"/g,"'");
-
-  let lines = t.split('\n').map(line => {
-    let l = line.replace(/[ \t]+/g,' ').trim();
-    l = l.replace(/\s*,\s*/g, ', ');
-    return l;
-  });
-
-  while(lines.length && lines[0] === '') lines.shift();
-  while(lines.length && lines[lines.length - 1] === '') lines.pop();
-
-  return lines.join('\n');
+  return t.trim();
+}
+function getLines(out){
+  return String(out || '').replace(/\r/g,'').split('\n').map(x => x.trim()).filter(x => x.length > 0);
+}
+function isNumLine(s){
+  return /^[-+]?\d+(\.\d+)?$/.test(String(s).trim());
+}
+function hasAnyBinOp(m, names){
+  return (m.binops || []).some(b => names.includes(b));
 }
 
-function isCorrect(lesson, rawOutput){
-  const normOut = normalizeText(rawOutput);
-
-  if(typeof lesson.validator === 'function'){
-    try {
-      if(lesson.validator(normOut, rawOutput)) return true;
-    } catch(e) {}
+/* ============================================================
+   درس‌های پایه با اعتبارسنجی مفهومی
+   ============================================================ */
+const BASE_LESSONS = [
+  {
+    title:"اولین دستور: print",
+    explain:'برنامه‌نویسی یعنی دستور دادن به کامپیوتر. دستور <code>print()</code> برای نمایش نوشته یا نتیجه است. نمونه: <code>print("سلام")</code>',
+    tip:'متن را داخل کوتیشن " " می‌گذاریم. پرانتزها هم بخشی از دستور هستند.',
+    task:'کدی بنویس که یک متن (مثلاً «سلام مرتضی») را با print نمایش بدهد.',
+    starter:'# اولین کد من\n',
+    hint:'دستور <code>print()</code> هر چیزی که داخل پرانتزش بگذاری را روی صفحه نمایش می‌دهد. برای متن، آن را داخل کوتیشن قرار بده.',
+    answer:'print("سلام مرتضی")',
+    answerNote:'دستور print برای چاپ است. داخل پرانتز یک متن (string) قرار گرفته که با " " احاطه شده است.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(m.print_calls < 1) return 'از دستور print استفاده کن.';
+      if(!m.str_literals || m.str_literals.length < 1) return 'برای چاپ متن، آن را داخل کوتیشن قرار بده.';
+      if(!m.output.trim()) return 'خروجی خالی است؛ print باید چیزی چاپ کند.';
+      return true;
+    }
+  },
+  {
+    title:"متن و عدد",
+    explain:'عدد را مستقیم می‌نویسیم، اما متن باید داخل کوتیشن باشد. <code>print(25)</code> عدد را نمایش می‌دهد و <code>print("Python")</code> یک نوشته را.',
+    tip:'عدد برای محاسبه است؛ متن برای نوشته‌هاست.',
+    task:'یک عدد را در خط اول و یک کلمه (مثلاً Python) را در خط دوم با print نمایش بده.',
+    starter:'# دو خروجی جداگانه\n',
+    hint:'هر <code>print()</code> یک خط خروجی تولید می‌کند. برای عدد از کوتیشن استفاده نکن، اما برای متن لازم است. دو دستور print جدا در دو خط بنویس.',
+    answer:'print(1405)\nprint("Python")',
+    answerNote:'خط اول عدد 1405 را بدون کوتیشن چاپ می‌کند. خط دوم متن Python را با کوتیشن چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      const lines = getLines(m.output);
+      if(lines.length < 2) return 'خروجی باید دو خط جدا داشته باشد: یک عدد و یک متن (دو دستور print جدا).';
+      const hasNum = lines.some(isNumLine);
+      const hasText = lines.some(l => !isNumLine(l));
+      if(!hasNum) return 'در خروجی باید یک عدد چاپ شود.';
+      if(!hasText) return 'در خروجی باید یک متن (کلمه) چاپ شود.';
+      if(m.print_calls < 2 && lines.length < 2) return 'از دو دستور print جداگانه استفاده کن.';
+      return true;
+    }
+  },
+  {
+    title:"متغیر؛ جعبه اطلاعات",
+    explain:'متغیر نامی برای نگهداری اطلاعات است. <code>name = "Ali"</code> یعنی متن Ali را در متغیری به نام name ذخیره کن. سپس <code>print(name)</code> آن را نشان می‌دهد.',
+    tip:'علامت = در اینجا یعنی مقدار سمت راست را در نام سمت چپ ذخیره کن.',
+    task:'یک متغیر بساز (مثلاً city)، هر مقداری که خواستی در آن بگذار و آن را چاپ کن.',
+    starter:'# متغیر\n',
+    hint:'متغیر با علامت <code>=</code> تعریف می‌شود. نام متغیر سمت چپ و مقدار سمت راست قرار می‌گیرد. برای چاپ متغیر، نامش را داخل <code>print()</code> بگذار (بدون کوتیشن).',
+    answer:'city = "Yazd"\nprint(city)',
+    answerNote:'خط اول متغیر city را با مقدار "Yazd" می‌سازد. خط دوم مقدار ذخیره‌شده در city را چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.assigned_names || m.assigned_names.length < 1) return 'هیچ متغیری تعریف نکرده‌ای. با = یک متغیر بساز.';
+      if(m.print_calls < 1) return 'مقدار متغیر را با print چاپ کن.';
+      if(!m.output.trim()) return 'خروجی خالی است؛ متغیر را چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"محاسبه با پایتون",
+    explain:'پایتون مثل ماشین‌حساب جمع <code>+</code>، تفریق <code>-</code>، ضرب <code>*</code> و تقسیم <code>/</code> را انجام می‌دهد.',
+    tip:'برای ضرب از ستاره * استفاده می‌کنیم، نه ×.',
+    task:'حاصل جمع (یا هر عملیات ریاضی) دو عدد را محاسبه و نمایش بده.',
+    starter:'# ماشین حساب کوچک\n',
+    hint:'عملگر جمع <code>+</code> دو عدد را با هم جمع می‌کند. می‌توانی نتیجه را مستقیم داخل <code>print()</code> قرار دهی.',
+    answer:'print(25 + 17)',
+    answerNote:'پایتون ابتدا 25 + 17 را محاسبه می‌کند (نتیجه 42) و سپس print آن را چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!hasAnyBinOp(m, ['Add','Sub','Mult','Div','Pow','Mod'])) return 'باید یک عملیات ریاضی (مثل +) در کد داشته باشی.';
+      const lines = getLines(m.output);
+      if(!lines.some(isNumLine)) return 'نتیجه محاسبه باید به صورت عدد چاپ شود.';
+      return true;
+    }
+  },
+  {
+    title:"متغیر و مقدار دلخواه",
+    explain:'می‌توانیم نتیجه یا یک مقدار را در متغیر ذخیره کنیم. نام متغیر می‌تواند هر چیزی باشد.',
+    tip:'متغیرها می‌توانند مقدارشان را تغییر دهند.',
+    task:'متغیری به نام name بساز، هر نامی که خواستی (مثلاً Morteza یا Hossein) در آن بگذار و چاپ کن.',
+    starter:'# نام را ذخیره کن\n',
+    hint:'ابتدا متغیر را با <code>=</code> تعریف کن، سپس نام متغیر را داخل <code>print()</code> قرار بده.',
+    answer:'name = "Morteza"\nprint(name)',
+    answerNote:'خط اول متغیر name را می‌سازد. خط دوم مقدار آن را چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.assigned_names || m.assigned_names.length < 1) return 'یک متغیر با = تعریف کن.';
+      if(m.print_calls < 1) return 'متغیر را با print چاپ کن.';
+      if(!m.output.trim()) return 'خروجی خالی است.';
+      return true;
+    }
+  },
+  {
+    title:"تصمیم‌گیری با if",
+    explain:'برای تصمیم‌گیری از <code>if</code> استفاده می‌کنیم. بعد از شرط دونقطه می‌آید و دستور داخل شرط باید تورفته باشد.',
+    tip:'تورفتگی در پایتون مهم است؛ معمولاً چهار فاصله می‌گذاریم.',
+    task:'یک متغیر (مثلاً score) بساز و با if بررسی کن اگر شرطی برقرار بود، یک پیام چاپ شود.',
+    starter:'# شرط\n',
+    hint:'عملگر <code>>=</code> یعنی بزرگ‌تر یا مساوی. بعد از شرط <code>:</code> بگذار و در خط بعد با تورفتگی دستور را بنویس.',
+    answer:'score = 20\nif score >= 10:\n    print("قبولی")',
+    answerNote:'خط اول متغیر score را 20 می‌کند. خط دوم شرط را بررسی می‌کند. خط سوم (با تورفتگی) فقط اگر شرط درست باشد اجرا می‌شود.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.nodes.includes('If')) return 'از دستور if استفاده کن.';
+      if(!m.compares || m.compares.length < 1) return 'داخل if یک شرط مقایسه‌ای (مثل >= یا >) بگذار.';
+      if(!m.assigned_names || m.assigned_names.length < 1) return 'یک متغیر (مثل score) تعریف کن.';
+      if(!m.output.trim()) return 'خروجی خالی است؛ داخل if چیزی چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"if و else",
+    explain:'وقتی شرط درست نباشد، <code>else</code> اجرا می‌شود. <code>if ...: ... else: ...</code> یعنی «اگر ... وگرنه ...».',
+    tip:'else هیچ شرطی ندارد و همیشه بعد از if می‌آید.',
+    task:'با if و else یک شرط بساز و در هر دو حالت پیامی چاپ کن (مثلاً بررسی سن).',
+    starter:'# بررسی سن\n',
+    hint:'<code>else:</code> بدون شرط است و دستور داخلش وقتی اجرا می‌شود که شرط <code>if</code> برقرار نباشد. هر دو دستور باید تورفتگی داشته باشند.',
+    answer:'age = 15\nif age >= 18:\n    print("بزرگسال")\nelse:\n    print("نوجوان")',
+    answerNote:'چون 15 >= 18 نادرست است، پایتون به بخش else می‌رود و «نوجوان» را چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.nodes.includes('If')) return 'از if استفاده کن.';
+      if(!m.if_has_else) return 'باید بخش else هم داشته باشی.';
+      if(!m.output.trim()) return 'باید در هر دو حالت چیزی چاپ شود.';
+      return true;
+    }
+  },
+  {
+    title:"تکرار با حلقه for",
+    explain:'حلقه کاری را تکرار می‌کند. <code>for n in range(1, 4):</code> همراه با <code>print(n)</code> اعداد را نمایش می‌دهد.',
+    tip:'عدد انتهایی range در خروجی نمی‌آید.',
+    task:'با حلقه for چند عدد (مثلاً 1 تا 3) را در خطوط جداگانه چاپ کن.',
+    starter:'# چند عدد با حلقه\n',
+    hint:'<code>range(...)</code> اعداد را تولید می‌کند. متغیر حلقه را داخل <code>print()</code> بگذار.',
+    answer:'for n in range(1, 4):\n    print(n)',
+    answerNote:'حلقه سه بار اجرا می‌شود: n=1، n=2، n=3. هر بار print(n) عدد را در یک خط چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.nodes.includes('For')) return 'از حلقه for استفاده کن.';
+      const lines = getLines(m.output);
+      if(lines.length < 2) return 'حلقه باید حداقل دو خط خروجی تولید کند.';
+      if(!lines.some(isNumLine)) return 'اعداد را داخل حلقه چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"حلقه و جمع",
+    explain:'می‌توانیم داخل حلقه محاسبه انجام دهیم. یک متغیر جمع بساز و در هر دور حلقه مقداری به آن اضافه کن.',
+    tip:'<code>total += n</code> یعنی total = total + n.',
+    task:'با حلقه for جمع اعداد 1 تا 5 (یا هر بازه‌ای) را حساب کن و چاپ کن.',
+    starter:'# جمع اعداد\ntotal = 0\n',
+    hint:'یک متغیر جمع بساز که از صفر شروع شود. داخل حلقه هر عدد را به آن اضافه کن. در پایان آن را چاپ کن.',
+    answer:'total = 0\nfor n in range(1, 6):\n    total += n\nprint(total)',
+    answerNote:'total از 0 شروع می‌شود. حلقه اعداد 1 تا 5 را اضافه می‌کند: 0+1+2+3+4+5 = 15. سپس 15 چاپ می‌شود.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      const lines = getLines(m.output);
+      if(!lines.some(isNumLine)) return 'نتیجه جمع باید به صورت عدد چاپ شود.';
+      const usedLoopAndAdd = (m.nodes.includes('For') || m.nodes.includes('While')) &&
+        (m.aug_assigns.length > 0 || hasAnyBinOp(m, ['Add']));
+      const usedSumRange = m.sum_calls > 0 && m.range_calls > 0;
+      if(!usedLoopAndAdd && !usedSumRange) return 'با حلقه و جمع (مثل total += n) یا sum(range(...)) حاصل جمع را حساب کن.';
+      return true;
+    }
+  },
+  {
+    title:"لیست؛ چند داده کنار هم",
+    explain:'لیست چند مقدار را کنار هم نگه می‌دارد. نمونه: <code>fruits = ["apple", "banana"]</code> و برای نمایش آن <code>print(fruits)</code>.',
+    tip:'شماره‌گذاری اعضای لیست از صفر شروع می‌شود.',
+    task:'یک لیست با چند مقدار بساز و کل لیست را چاپ کن.',
+    starter:'# فهرست\n',
+    hint:'لیست با براکت <code>[ ]</code> ساخته می‌شود و اعضا با کاما جدا می‌شوند. برای چاپ کل لیست، نام متغیر را داخل <code>print()</code> بگذار.',
+    answer:'fruits = ["apple", "banana"]\nprint(fruits)',
+    answerNote:'لیست با [] ساخته می‌شود. print(fruits) کل لیست را با فرمت پایتون چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.has_list) return 'یک لیست با [ ] بساز.';
+      if(!m.assigned_names || m.assigned_names.length < 1) return 'لیست را در یک متغیر ذخیره کن.';
+      if(!m.output.trim()) return 'لیست را چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"دسترسی به اعضای لیست",
+    explain:'برای دسترسی به یک عضو لیست از ایندکس استفاده می‌کنیم. <code>nums[0]</code> اولین عضو و <code>nums[1]</code> دومین عضو است.',
+    tip:'ایندکس از صفر شروع می‌شود.',
+    task:'یک لیست عددی بساز و یکی از اعضای آن را با ایندکس چاپ کن.',
+    starter:'# عضو لیست\n',
+    hint:'برای دسترسی به یک عضو از <code>نام‌لیست[ایندکس]</code> استفاده کن (ایندکس از 0 شروع می‌شود).',
+    answer:'nums = [10, 20, 30]\nprint(nums[1])',
+    answerNote:'nums[1] به دومین عضو لیست اشاره می‌کند که مقدارش 20 است.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.has_list) return 'یک لیست بساز.';
+      if(!m.has_subscript) return 'با ایندکس (مثل nums[1]) به عضو لیست دسترسی بگیر.';
+      if(!m.output.trim()) return 'عضو انتخاب‌شده را چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"حلقه روی لیست",
+    explain:'می‌توانیم روی اعضای لیست حلقه بزنیم: <code>for item in list:</code> هر بار یکی از اعضا را در item قرار می‌دهد.',
+    tip:'این روش برای پردازش همه اعضای لیست بسیار رایج است.',
+    task:'یک لیست با چند مقدار بساز و با حلقه for هر عضو را در یک خط چاپ کن.',
+    starter:'# چاپ اعضای لیست\n',
+    hint:'با <code>for item in نام‌لیست:</code> روی لیست حلقه بزن و داخل حلقه <code>print(item)</code> را قرار بده.',
+    answer:'colors = ["red", "green", "blue"]\nfor color in colors:\n    print(color)',
+    answerNote:'حلقه سه بار اجرا می‌شود و هر بار یکی از رنگ‌ها را چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.nodes.includes('For')) return 'از حلقه for روی لیست استفاده کن.';
+      const lines = getLines(m.output);
+      if(lines.length < 2) return 'اعضای لیست را در خطوط جدا چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"تابع؛ دستور قابل استفاده دوباره",
+    explain:'تابع مجموعه‌ای از دستورهاست که نام دارد. با <code>def</code> تابع را تعریف می‌کنیم و با نوشتن نامش آن را اجرا می‌کنیم.',
+    tip:'بدنه تابع باید با چهار فاصله از ابتدای خط جلوتر باشد.',
+    task:'یک تابع با def تعریف کن که چیزی چاپ کند و سپس آن را صدا بزن.',
+    starter:'# تابع\n',
+    hint:'تعریف تابع با <code>def</code> شروع می‌شود. بعد از نام تابع پرانتز و دونقطه. دستور داخل تابع تورفتگی دارد. برای اجرا، نام تابع را با پرانتز بنویس.',
+    answer:'def welcome():\n    print("خوش آمدی")\n\nwelcome()',
+    answerNote:'خطوط 1-2 تابع را تعریف می‌کنند (فقط تعریف، اجرا نمی‌شود). خط 4 تابع را اجرا می‌کند و print داخلش اجرا می‌شود.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.funcs || m.funcs.length < 1) return 'با def یک تابع تعریف کن.';
+      const called = (m.called_names || []).some(f => m.funcs.includes(f));
+      if(!called) return 'تابع را بعد از تعریف صدا بزن (مثلاً welcome()).';
+      if(!m.output.trim()) return 'تابع باید چیزی چاپ کند.';
+      return true;
+    }
+  },
+  {
+    title:"تابع با پارامتر",
+    explain:'تابع می‌تواند ورودی بگیرد. <code>def greet(name):</code> تابعی است که یک نام می‌گیرد و با آن کار می‌کند.',
+    tip:'پارامتر داخل پرانتز تعریف تابع قرار می‌گیرد.',
+    task:'تابعی بساز که یک پارامتر بگیرد، با آن یک پیام چاپ کند و سپس تابع را با یک مقدار صدا بزن.',
+    starter:'# تابع با پارامتر\n',
+    hint:'پارامتر را داخل پرانتز تعریف تابع قرار بده. داخل تابع می‌توانی از پارامتر استفاده کنی. برای ترکیب متن و متغیر از <code>+</code> استفاده کن.',
+    answer:'def greet(name):\n    print("سلام " + name)\n\ngreet("Ali")',
+    answerNote:'تابع greet پارامتر name را می‌گیرد. وقتی greet("Ali") صدا زده می‌شود، name برابر "Ali" می‌شود و «سلام Ali» چاپ می‌شود.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.funcs || m.funcs.length < 1) return 'یک تابع تعریف کن.';
+      const hasArg = Object.values(m.func_args || {}).some(n => n >= 1);
+      if(!hasArg) return 'تابع باید حداقل یک پارامتر بگیرد.';
+      const called = (m.called_names || []).some(f => m.funcs.includes(f));
+      if(!called) return 'تابع را با یک مقدار صدا بزن.';
+      if(!m.output.trim()) return 'تابع باید چیزی چاپ کند.';
+      return true;
+    }
+  },
+  {
+    title:"تابع با return",
+    explain:'تابع می‌تواند نتیجه را برگرداند. <code>return</code> مقدار را از تابع خارج می‌کند تا بتوانیم از آن استفاده کنیم.',
+    tip:'تفاوت print و return: print نمایش می‌دهد، return مقدار را برمی‌گرداند.',
+    task:'تابعی بساز که دو عدد بگیرد و حاصل جمعشان را با return برگرداند؛ سپس نتیجه را چاپ کن.',
+    starter:'# تابع جمع با return\n',
+    hint:'با <code>return</code> نتیجه را از تابع خارج کن. سپس تابع را داخل <code>print()</code> صدا بزن تا نتیجه چاپ شود.',
+    answer:'def add(a, b):\n    return a + b\n\nprint(add(3, 4))',
+    answerNote:'add(3, 4) مقدار 7 را برمی‌گرداند. print آن را چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.funcs || m.funcs.length < 1) return 'یک تابع تعریف کن.';
+      if(!m.has_return) return 'تابع باید با return نتیجه را برگرداند.';
+      const called = (m.called_names || []).some(f => m.funcs.includes(f));
+      if(!called) return 'تابع را صدا بزن.';
+      const lines = getLines(m.output);
+      if(!lines.some(isNumLine)) return 'نتیجه return شده را با print چاپ کن (باید عدد باشد).';
+      return true;
+    }
+  },
+  {
+    title:"دیکشنری؛ داده‌های کلید-مقدار",
+    explain:'دیکشنری داده‌ها را به صورت کلید:مقدار نگه می‌دارد. <code>person = {"name": "Ali", "age": 25}</code> و دسترسی با <code>person["name"]</code>.',
+    tip:'کلیدها معمولاً متن هستند و باید یکتا باشند.',
+    task:'یک دیکشنری با چند کلید و مقدار بساز و مقدار یکی از کلیدها را چاپ کن.',
+    starter:'# دیکشنری\n',
+    hint:'دیکشنری با <code>{ }</code> ساخته می‌شود و جفت‌های کلید:مقدار با کاما جدا می‌شوند. برای دسترسی به یک مقدار از <code>نام‌دیکشنری["key"]</code> استفاده کن.',
+    answer:'person = {"name": "Ali", "age": 25}\nprint(person["name"])',
+    answerNote:'دیکشنری با {} ساخته می‌شود. person["name"] مقدار "Ali" را برمی‌گرداند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.has_dict) return 'یک دیکشنری با { } بساز.';
+      if(!m.assigned_names || m.assigned_names.length < 1) return 'دیکشنری را در یک متغیر ذخیره کن.';
+      if(!m.output.trim()) return 'مقدار یکی از کلیدها را چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"ترکیب شرط و حلقه",
+    explain:'می‌توانیم داخل حلقه شرط بگذاریم. مثلاً فقط اعداد زوج را چاپ کنیم.',
+    tip:'عملگر <code>%</code> باقیمانده تقسیم را می‌دهد. <code>n % 2 == 0</code> یعنی زوج است.',
+    task:'با حلقه for و یک شرط if داخل آن، چند عدد (مثلاً اعداد زوج 1 تا 10) را چاپ کن.',
+    starter:'# شرط داخل حلقه\n',
+    hint:'داخل حلقه شرط بگذار که بررسی کند شرط موردنظر برقرار است یا نه. از عملگر <code>%</code> یا مقایسه استفاده کن. اگر شرط درست بود، عدد را چاپ کن.',
+    answer:'for n in range(1, 11):\n    if n % 2 == 0:\n        print(n)',
+    answerNote:'حلقه 1 تا 10 را می‌گردد. شرط n % 2 == 0 فقط برای اعداد زوج درست است. فقط همان‌ها چاپ می‌شوند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.nodes.includes('For')) return 'از حلقه for استفاده کن.';
+      if(!m.for_has_if) return 'داخل حلقه for باید یک شرط if داشته باشی.';
+      const lines = getLines(m.output);
+      if(lines.length < 2) return 'باید چند عدد (حداقل دو عدد) چاپ شود.';
+      if(!lines.some(isNumLine)) return 'اعداد انتخاب‌شده را چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"مدیریت خطا با try/except",
+    explain:'گاهی کد خطا می‌دهد. با <code>try/except</code> می‌توانیم خطا را مدیریت کنیم و برنامه متوقف نشود.',
+    tip:'کد مشکوک را در try و راه‌حل خطا را در except قرار می‌دهیم.',
+    task:'کدی بنویس که یک عملیات خطادار (مثلاً تقسیم بر صفر) را با try/except مدیریت کند و به جای خطا یک پیام چاپ کند.',
+    starter:'# مدیریت خطا\n',
+    hint:'کد خطادار را داخل <code>try:</code> قرار بده. در <code>except:</code> پیام مناسب را چاپ کن.',
+    answer:'try:\n    result = 10 / 0\n    print(result)\nexcept:\n    print("خطا رخ داد")',
+    answerNote:'تقسیم بر صفر خطای ZeroDivisionError می‌دهد. except آن را می‌گیرد و پیام چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد؛ خطا باید با try/except مدیریت شود.';
+      if(!m.has_try) return 'از try و except استفاده کن.';
+      if(!m.output.trim()) return 'داخل except یک پیام چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"خواندن ورودی کاربر با input",
+    explain:'با <code>input()</code> می‌توان از کاربر ورودی گرفت. خروجی input همیشه متن است؛ برای عدد باید تبدیل کنیم.',
+    tip:'<code>int(input())</code> متن را به عدد تبدیل می‌کند.',
+    task:'با input یک عدد بگیر، با int به عدد تبدیل کن و مربع آن را چاپ کن. (ورودی آزمایشی «5» در نظر گرفته می‌شود.)',
+    starter:'# ورودی و مربع\n',
+    hint:'<code>input()</code> مقدار را به صورت متن برمی‌گرداند. برای محاسبه ریاضی باید با <code>int()</code> به عدد تبدیلش کنی. مربع یعنی عدد ضرب در خودش.',
+    answer:'n = int(input())\nprint(n * n)',
+    answerNote:'input() مقدار را می‌خواند، int آن را به عدد تبدیل می‌کند. n * n مربع را محاسبه و چاپ می‌کند.',
+    needsInput:'5',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(m.input_calls < 1) return 'از input() برای گرفتن ورودی استفاده کن.';
+      if(m.int_calls < 1) return 'ورودی را با int() به عدد تبدیل کن.';
+      if(!hasAnyBinOp(m, ['Mult','Pow'])) return 'عدد را در خودش ضرب کن (مربع).';
+      const lines = getLines(m.output);
+      if(!lines.some(isNumLine)) return 'مربع عدد را چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"کار با رشته",
+    explain:'رشته‌ها (متن) توابع مفیدی دارند. <code>len(s)</code> طول رشته و <code>s.upper()</code> حروف را بزرگ می‌کند.',
+    tip:'رشته‌ها قابل تغییر نیستند اما متدهای زیادی دارند.',
+    task:'یک رشته در متغیر بگذار و تعداد کاراکترهای آن را با len چاپ کن.',
+    starter:'# طول رشته\n',
+    hint:'تابع <code>len()</code> طول هر شیء (از جمله رشته) را برمی‌گرداند. آن را داخل <code>print()</code> قرار بده.',
+    answer:'text = "hello"\nprint(len(text))',
+    answerNote:'len("hello") تعداد کاراکترهای رشته را برمی‌گرداند که 5 است.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(m.len_calls < 1) return 'از len() برای گرفتن طول رشته استفاده کن.';
+      const lines = getLines(m.output);
+      if(!lines.some(isNumLine)) return 'طول رشته را چاپ کن (عدد).';
+      return true;
+    }
+  },
+  {
+    title:"حلقه while",
+    explain:'حلقه while تا وقتی شرط برقرار است تکرار می‌شود. <code>while n < 5:</code> تا وقتی n کمتر از 5 باشد اجرا می‌شود.',
+    tip:'مراقب باش شرط پایان داشته باشد وگرنه حلقه بی‌نهایت می‌شود.',
+    task:'با حلقه while چند عدد (مثلاً 1 تا 3) را چاپ کن.',
+    starter:'# حلقه while\nn = 1\n',
+    hint:'یک متغیر شمارنده بساز. در حلقه <code>while</code> شرط پایان بگذار و در هر دور شمارنده را افزایش بده تا حلقه تمام شود.',
+    answer:'n = 1\nwhile n <= 3:\n    print(n)\n    n += 1',
+    answerNote:'n از 1 شروع می‌شود. تا وقتی n<=3 باشد چاپ و افزایش می‌یابد. وقتی n=4 شد حلقه تمام می‌شود.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.nodes.includes('While')) return 'از حلقه while استفاده کن.';
+      const lines = getLines(m.output);
+      if(lines.length < 2 && !lines.some(isNumLine)) return 'با while چند عدد چاپ کن.';
+      return true;
+    }
+  },
+  {
+    title:"پروژه کوچک: میانگین",
+    explain:'می‌توانیم چند عدد را در لیست ذخیره و میانگینشان را حساب کنیم. <code>sum()</code> جمع و <code>len()</code> تعداد را می‌دهد.',
+    tip:'میانگین = جمع اعداد ÷ تعداد اعداد.',
+    task:'یک لیست از اعداد بساز و میانگین آن را محاسبه و چاپ کن.',
+    starter:'# میانگین نمرات\n',
+    hint:'جمع لیست را با <code>sum()</code> و تعداد اعضا را با <code>len()</code> بگیر. سپس جمع را بر تعداد تقسیم کن و چاپ کن.',
+    answer:'scores = [10, 20, 30]\nprint(sum(scores) / len(scores))',
+    answerNote:'sum(scores)=60 و len(scores)=3. تقسیم 60/3 = 20.0 می‌شود که چاپ می‌شود.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.has_list) return 'یک لیست از اعداد بساز.';
+      const lines = getLines(m.output);
+      if(!lines.some(isNumLine)) return 'میانگین را به صورت عدد چاپ کن.';
+      const hasDiv = hasAnyBinOp(m, ['Div']);
+      const hasMeanMethod = (m.called_attrs || []).some(a => a === 'mean');
+      const hasLoop = m.nodes.includes('For') || m.nodes.includes('While');
+      if(!hasDiv && !hasMeanMethod && !hasLoop) return 'میانگین یعنی تقسیم جمع بر تعداد؛ از / استفاده کن.';
+      return true;
+    }
+  },
+  {
+    title:"پروژه کوچک: ماشین حساب جمع",
+    explain:'در این پروژه متغیر، عدد و جمع را کنار هم می‌گذاریم. پروژه‌های واقعی از ترکیب همین مفاهیم ساخته می‌شوند.',
+    tip:'کد را مرحله‌به‌مرحله بنویس؛ لازم نیست همه چیز را حفظ کنی.',
+    task:'دو متغیر عددی دلخواه بساز و حاصل جمعشان را چاپ کن.',
+    starter:'# ماشین حساب من\n',
+    hint:'دو متغیر تعریف کن. در <code>print()</code> آن‌ها را با هم جمع کن.',
+    answer:'a = 12\nb = 8\nprint(a + b)',
+    answerNote:'a=12 و b=8. print(a+b) جمع 20 را چاپ می‌کند.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      if(!m.assigned_names || m.assigned_names.length < 2) return 'دو متغیر عددی تعریف کن.';
+      if(!hasAnyBinOp(m, ['Add']) && !m.aug_assigns.includes('Add')) return 'دو عدد را با + جمع کن.';
+      const lines = getLines(m.output);
+      if(!lines.some(isNumLine)) return 'حاصل جمع را چاپ کن (عدد).';
+      return true;
+    }
+  },
+  {
+    title:"پروژه نهایی: شمارش حروف",
+    explain:'در این پروژه ترکیبی از حلقه، شرط، رشته و شمارنده را به کار می‌بریم. یک پروژه واقعی کوچک!',
+    tip:'شمارنده متغیری است که از صفر شروع می‌شود و هر بار یک واحد اضافه می‌گیرد.',
+    task:'یک رشته در متغیر بگذار و تعداد تکرار یک حرف خاص (مثلاً «a») را بشمار و چاپ کن.',
+    starter:'# شمارش حرف\ntext = "banana"\ncount = 0\n',
+    hint:'با <code>for ch in text:</code> روی کاراکترهای رشته حلقه بزن. داخل حلقه اگر کاراکتر برابر حرف موردنظر بود، شمارنده را یک واحد افزایش بده. در پایان شمارنده را چاپ کن.',
+    answer:'text = "banana"\ncount = 0\nfor ch in text:\n    if ch == "a":\n        count += 1\nprint(count)',
+    answerNote:'حلقه روی هر 6 کاراکتر banana می‌گردد. هر بار که ch == "a" باشد، count افزایش می‌یابد. در نهایت 3 چاپ می‌شود.',
+    check(m){
+      if(m.error) return 'کد خطا داد.';
+      const lines = getLines(m.output);
+      if(!lines.some(isNumLine)) return 'تعداد نهایی را چاپ کن (عدد).';
+      const usedCountMethod = (m.called_attrs || []).includes('count');
+      const usedLoopIf = (m.nodes.includes('For') || m.nodes.includes('While')) &&
+        m.nodes.includes('If') && m.aug_assigns.includes('Add');
+      if(!usedCountMethod && !usedLoopIf) return 'با حلقه و if بشمار (یا از .count استفاده کن) و نتیجه را چاپ کن.';
+      return true;
+    }
   }
+];
 
-  if(Array.isArray(lesson.acceptedOutputs)){
-    if(lesson.acceptedOutputs.some(x => normalizeText(x) === normOut)) return true;
+/* ============================================================
+   وضعیت برنامه
+   ============================================================ */
+let lessons = [];
+let idx = 0;
+let pyodide = null;
+let loading = null;
+let cm = null;
+let done = [];
+try {
+  done = JSON.parse(localStorage.getItem('academy_done_v3') || '[]');
+  if(!Array.isArray(done)) done = [];
+} catch(e) { done = []; }
+
+const el = id => document.getElementById(id);
+
+/* ============================================================
+   ویرایشگر CodeMirror (رنگی + تورفتگی خودکار)
+   ============================================================ */
+function setupEditor(){
+  const ta = el('code');
+  if(window.CodeMirror && !cm){
+    cm = CodeMirror.fromTextArea(ta, {
+      mode: {name: "python", version: 3},
+      theme: "dracula",
+      lineNumbers: true,
+      indentUnit: 4,
+      tabSize: 4,
+      indentWithTabs: false,
+      lineWrapping: false,
+      viewportMargin: Infinity,
+      extraKeys: {
+        "Tab": function(editor){
+          if(editor.somethingSelected()){
+            editor.indentSelection("add");
+          } else {
+            editor.replaceSelection("    ", "end");
+          }
+        }
+      }
+    });
+    cm.setSize(null, 210);
+  } else if(!window.CodeMirror){
+    // fallback: auto-indent with Enter for plain textarea
+    ta.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter'){
+        const s = ta.selectionStart;
+        const before = ta.value.slice(0, s);
+        const line = before.split('\n').pop();
+        let indent = (line.match(/^(\s*)/) || ['',''])[1];
+        if(line.trim().endsWith(':')) indent += '    ';
+        e.preventDefault();
+        const after = ta.value.slice(ta.selectionEnd);
+        ta.value = before + '\n' + indent + after;
+        const pos = before.length + 1 + indent.length;
+        ta.selectionStart = ta.selectionEnd = pos;
+      }
+    });
   }
+}
 
-  if(lesson.expected !== undefined){
-    return normalizeText(lesson.expected) === normOut;
+function getCode(){
+  return cm ? cm.getValue() : el('code').value;
+}
+function setCode(v){
+  if(cm){
+    cm.setValue(v);
+    setTimeout(() => { try { cm.refresh(); } catch(e){} }, 20);
+  } else {
+    el('code').value = v;
   }
-
-  return false;
 }
 
 /* ============================================================
@@ -698,7 +912,7 @@ const errorMap = [
   { re:/SyntaxError:\s*expected ':'/i,
     fa:'خطای نحو: دونقطه «:» را فراموش کرده‌ای. بعد از if/for/def/else باید : بگذاری.' },
   { re:/SyntaxError:\s*invalid character/i,
-    fa:'خطای نحو: کاراکتر نامعتبر. احتمالاً کوتیشن فارسی «”» یا کاراکتر خاص استفاده شده؛ از کوتیشن انگلیسی " استفاده کن.' },
+    fa:'خطای نحو: کاراکتر نامعتبر. احتمالاً کوتیشن فارسی یا کاراکتر خاص استفاده شده؛ از کوتیشن انگلیسی " استفاده کن.' },
   { re:/SyntaxError:\s*invalid syntax/i,
     fa:'خطای نحو: دستور نامعتبر است. املای دستور، پرانتزها و کوتیشن‌ها را بررسی کن.' },
   { re:/SyntaxError:\s*unterminated string/i,
@@ -738,7 +952,6 @@ function translateError(raw){
   const last = text.trim().split('\n').filter(Boolean).pop() || text;
 
   let fa = 'خطایی رخ داد. متن خطا را بررسی کن و کدت را اصلاح کن.';
-
   for(const item of errorMap){
     const m = text.match(item.re) || last.match(item.re);
     if(m){
@@ -750,14 +963,14 @@ function translateError(raw){
   }
 
   let lineInfo = '';
-  const lm = text.match(/File "<your code>", line (\d+)/);
+  const lm = text.match(/<your code>[^\n]*?line (\d+)/i) || text.match(/line (\d+)/i);
   if(lm) lineInfo = ' (خط ' + toFaDigits(lm[1]) + ')';
 
   return { fa: fa + lineInfo, tech: last };
 }
 
 /* ============================================================
-   رنگ‌آمیزی امن پایتون (single-pass) برای نمایش پاسخ
+   رنگ‌آمیزی امن پاسخ (single-pass)
    ============================================================ */
 function highlightPython(code){
   const esc = String(code)
@@ -774,17 +987,6 @@ function highlightPython(code){
     if(num !== undefined) return '<span class="num">' + num + '</span>';
     return m;
   });
-}
-
-/* ============================================================
-   شماره خطوط
-   ============================================================ */
-function updateGutter(){
-  const val = el('code').value;
-  const lines = Math.max(val.split('\n').length, 1);
-  const arr = [];
-  for(let i = 1; i <= lines; i++) arr.push(i);
-  el('gutter').textContent = arr.join('\n');
 }
 
 /* ============================================================
@@ -806,19 +1008,152 @@ async function loadPython(){
 }
 
 /* ============================================================
-   کد پایتون برای اجرای کد کاربر و گرفتن خروجی دقیق
+   اجرای کد + استخراج اطلاعات ساختاری (AST)
    ============================================================ */
 const CAPTURE_PY = `
-import io, sys
+import io, sys, ast, json, traceback
+
 _buf = io.StringIO()
 _old_stdout = sys.stdout
 sys.stdout = _buf
+_ns = {}
+_tree = None
+_error = None
+
 try:
-    exec(compile(_user_code, "<your code>", "exec"), {})
+    _tree = ast.parse(_user_code, "<your code>", "exec")
+    exec(compile(_tree, "<your code>", "exec"), _ns)
+except Exception:
+    _error = traceback.format_exc()
 finally:
     sys.stdout = _old_stdout
-_academy_output = _buf.getvalue()
+
+_output = _buf.getvalue()
+_all = list(ast.walk(_tree)) if _tree else []
+
+_nodes = [type(n).__name__ for n in _all]
+_funcs = []
+_func_args = {}
+for n in _all:
+    if isinstance(n, ast.FunctionDef):
+        _funcs.append(n.name)
+        _func_args[n.name] = len(n.args.args)
+
+_has_return = any(isinstance(n, ast.Return) for n in _all)
+_if_has_else = any(isinstance(n, ast.If) and len(n.orelse) > 0 for n in _all)
+_for_has_if = any(isinstance(n, ast.For) and any(isinstance(x, ast.If) for x in ast.walk(n)) for n in _all)
+_has_modulo = any(isinstance(n, ast.BinOp) and isinstance(n.op, ast.Mod) for n in _all)
+_print_calls = sum(1 for n in _all if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "print")
+_input_calls = sum(1 for n in _all if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "input")
+_len_calls = sum(1 for n in _all if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "len")
+_sum_calls = sum(1 for n in _all if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "sum")
+_int_calls = sum(1 for n in _all if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "int")
+_range_calls = sum(1 for n in _all if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "range")
+
+_binops = [type(n.op).__name__ for n in _all if isinstance(n, ast.BinOp)]
+_compares = []
+for n in _all:
+    if isinstance(n, ast.Compare) and n.ops:
+        _compares.append(type(n.ops[0]).__name__)
+
+_aug_assigns = [type(n.op).__name__ for n in _all if isinstance(n, ast.AugAssign)]
+_has_list = any(isinstance(n, ast.List) for n in _all)
+_has_dict = any(isinstance(n, ast.Dict) for n in _all)
+_has_try = any(isinstance(n, ast.Try) for n in _all)
+_has_subscript = any(isinstance(n, ast.Subscript) for n in _all)
+
+_str_literals = []
+_num_constants = 0
+for n in _all:
+    if isinstance(n, ast.Constant):
+        if isinstance(n.value, str):
+            _str_literals.append(n.value[:200])
+        elif isinstance(n.value, (int, float)) and not isinstance(n.value, bool):
+            _num_constants += 1
+
+_called_names = []
+_called_attrs = []
+for n in _all:
+    if isinstance(n, ast.Call):
+        if isinstance(n.func, ast.Name):
+            _called_names.append(n.func.id)
+        elif isinstance(n.func, ast.Attribute):
+            _called_attrs.append(n.func.attr)
+
+_assigned_names = []
+for n in _all:
+    if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store):
+        if n.id not in _assigned_names:
+            _assigned_names.append(n.id)
+
+_vars = {}
+for k, v in _ns.items():
+    if k.startswith("__") or k.startswith("_academy"):
+        continue
+    if callable(v):
+        continue
+    try:
+        _vars[k] = repr(v)
+    except Exception:
+        _vars[k] = "<value>"
+
+_academy_meta = json.dumps({
+    "error": _error,
+    "output": _output,
+    "nodes": _nodes,
+    "funcs": _funcs,
+    "func_args": _func_args,
+    "has_return": _has_return,
+    "if_has_else": _if_has_else,
+    "for_has_if": _for_has_if,
+    "has_modulo": _has_modulo,
+    "print_calls": _print_calls,
+    "input_calls": _input_calls,
+    "len_calls": _len_calls,
+    "sum_calls": _sum_calls,
+    "int_calls": _int_calls,
+    "range_calls": _range_calls,
+    "binops": _binops,
+    "compares": _compares,
+    "aug_assigns": _aug_assigns,
+    "has_list": _has_list,
+    "has_dict": _has_dict,
+    "has_try": _has_try,
+    "has_subscript": _has_subscript,
+    "str_literals": _str_literals,
+    "num_constants": _num_constants,
+    "vars": _vars,
+    "called_names": _called_names,
+    "called_attrs": _called_attrs,
+    "assigned_names": _assigned_names
+}, ensure_ascii=False)
 `;
+
+/* ============================================================
+   اعتبارسنجی درس (مفهومی + پشتیبانی از expected برای درس‌های اضافی)
+   ============================================================ */
+function checkLesson(lesson, meta){
+  if(meta.error){
+    return { ok: false, error: true, reason: 'کد خطا داد.' };
+  }
+
+  if(typeof lesson.check === 'function'){
+    const res = lesson.check(meta);
+    if(res === true) return { ok: true };
+    return { ok: false, reason: typeof res === 'string' ? res : 'شرط تمرین هنوز کامل نشده است.' };
+  }
+
+  // پشتیبانی سازگار برای درس‌های اضافی آینده
+  const normOut = normalizeText(meta.output);
+  if(Array.isArray(lesson.acceptedOutputs)){
+    if(lesson.acceptedOutputs.some(x => normalizeText(x) === normOut)) return { ok: true };
+  }
+  if(lesson.expected !== undefined){
+    if(normalizeText(lesson.expected) === normOut) return { ok: true };
+    return { ok: false, reason: 'خروجی با پاسخ مورد انتظار یکی نیست.' };
+  }
+  return { ok: true };
+}
 
 /* ============================================================
    رندر درس
@@ -831,8 +1166,8 @@ function render(){
   el('explain').innerHTML = l.explain;
   el('tip').textContent = l.tip;
   el('task').textContent = l.task;
-  el('code').value = l.starter;
-  updateGutter();
+
+  setCode(l.starter || '');
 
   el('output').textContent = 'خروجی برنامه اینجا نمایش داده می‌شود…';
   el('output').className = 'output';
@@ -888,83 +1223,21 @@ async function copyText(text){
    ============================================================ */
 function bindEvents(){
 
-  /* Auto-indent و Tab */
-  el('code').addEventListener('keydown', (e) => {
-    const ta = el('code');
-
-    if(e.key === 'Tab'){
-      e.preventDefault();
-      const s = ta.selectionStart;
-      const end = ta.selectionEnd;
-
-      if(e.shiftKey){
-        const before = ta.value.slice(0, s);
-        const lineStart = before.lastIndexOf('\n') + 1;
-        const line = before.slice(lineStart);
-        let remove = 0;
-        for(let i = 0; i < Math.min(4, line.length); i++){
-          if(line[i] === ' ') remove++;
-          else break;
-        }
-        if(remove > 0){
-          ta.value = ta.value.slice(0, lineStart) + ta.value.slice(lineStart + remove);
-          ta.selectionStart = ta.selectionEnd = Math.max(lineStart, s - remove);
-        }
-      } else {
-        ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(end);
-        ta.selectionStart = ta.selectionEnd = s + 4;
-      }
-
-      updateGutter();
-      return;
-    }
-
-    if(e.key === 'Enter'){
-      const start = ta.selectionStart;
-      const end = ta.selectionEnd;
-      const before = ta.value.slice(0, start);
-      const after = ta.value.slice(end);
-      const line = before.split('\n').pop();
-
-      let indent = (line.match(/^(\s*)/) || ['', ''])[1];
-      if(line.trim().endsWith(':')){
-        indent += '    ';
-      }
-
-      e.preventDefault();
-      ta.value = before + '\n' + indent + after;
-
-      const pos = before.length + 1 + indent.length;
-      ta.selectionStart = ta.selectionEnd = pos;
-
-      updateGutter();
-      ta.scrollTop = ta.scrollHeight;
-    }
-  });
-
-  el('code').addEventListener('input', updateGutter);
-  el('code').addEventListener('scroll', () => {
-    el('gutter').scrollTop = el('code').scrollTop;
-  });
-
-  /* راهنما */
   el('hintBtn').onclick = () => {
     const l = lessons[idx];
     el('hint').innerHTML = '<b>💡 راهنمایی</b>' + l.hint;
     el('hint').hidden = false;
   };
 
-  /* نمایش پاسخ */
   el('answerBtn').onclick = () => {
     const l = lessons[idx];
-    el('answerCode').innerHTML = highlightPython(l.answer);
+    el('answerCode').innerHTML = highlightPython(l.answer || '');
     el('answerNote').innerHTML = l.answerNote || '';
     el('answer').hidden = false;
   };
 
-  /* کپی پاسخ */
   el('copyAnswer').onclick = async () => {
-    const text = lessons[idx].answer;
+    const text = lessons[idx].answer || '';
     const ok = await copyText(text);
     if(ok){
       el('feedback').textContent = '✓ پاسخ در کلیپ‌بورد کپی شد. حالا در ویرایشگر Paste کن.';
@@ -975,19 +1248,14 @@ function bindEvents(){
     }
   };
 
-  /* درج پاسخ در ویرایشگر */
   el('insertAnswer').onclick = () => {
-    el('code').value = lessons[idx].answer;
-    updateGutter();
-    el('code').focus();
+    setCode(lessons[idx].answer || '');
     el('feedback').textContent = 'پاسخ در ویرایشگر قرار گرفت. حالا دکمه «اجرای کد» را بزن.';
     el('feedback').className = 'feedback';
   };
 
-  /* بازنشانی */
   el('reset').onclick = () => {
-    el('code').value = lessons[idx].starter;
-    updateGutter();
+    setCode(lessons[idx].starter || '');
     el('output').textContent = 'خروجی برنامه اینجا نمایش داده می‌شود…';
     el('output').className = 'output';
     el('feedback').textContent = 'کدت را اجرا کن تا نتیجه را ببینی.';
@@ -996,7 +1264,6 @@ function bindEvents(){
     el('status').className = 'status';
   };
 
-  /* درس قبل و بعد */
   el('prev').onclick = () => {
     if(idx > 0){ idx--; render(); }
   };
@@ -1004,7 +1271,6 @@ function bindEvents(){
     if(idx < lessons.length - 1){ idx++; render(); }
   };
 
-  /* تکمیل درس */
   el('complete').onclick = () => {
     if(idx < lessons.length - 1){
       idx++;
@@ -1020,7 +1286,6 @@ function bindEvents(){
     }
   };
 
-  /* اجرای کد */
   el('run').onclick = async () => {
     const b = el('run');
     b.disabled = true;
@@ -1035,9 +1300,8 @@ function bindEvents(){
     try {
       const p = await loadPython();
       const lesson = lessons[idx];
-      const code = el('code').value;
+      const code = getCode();
 
-      /* ورودی آزمایشی */
       if(lesson.needsInput){
         p.globals.set('_academy_input_value', String(lesson.needsInput));
         await p.runPythonAsync('import builtins\nbuiltins.input = lambda *a, **k: _academy_input_value');
@@ -1048,26 +1312,40 @@ function bindEvents(){
       p.globals.set('_user_code', code);
       await p.runPythonAsync(CAPTURE_PY);
 
-      let outVal = p.globals.get('_academy_output');
-      let result = '';
-      if(outVal !== undefined && outVal !== null){
-        result = (typeof outVal === 'string') ? outVal : outVal.toString();
-        if(typeof outVal !== 'string' && outVal.destroy) outVal.destroy();
+      let metaStr = p.globals.get('_academy_meta');
+      if(metaStr && metaStr.toString) metaStr = metaStr.toString();
+      let meta = {};
+      try { meta = JSON.parse(metaStr || '{}'); } catch(e) {}
+
+      if(meta.error){
+        const raw = String(meta.error);
+        const info = translateError(raw);
+
+        el('output').textContent = 'خطا: ' + info.fa;
+        el('output').className = 'output err';
+        el('status').textContent = 'خطا در کد';
+        el('status').className = 'status err';
+        el('feedback').innerHTML =
+          '❗ ' + escapeHtml(info.fa) +
+          (info.tech ? '<br><span style="opacity:.65;font-size:11px">جزئیات فنی: ' + escapeHtml(info.tech) + '</span>' : '');
+        el('feedback').className = 'feedback err';
+        return;
       }
 
-      result = result.replace(/\r\n/g,'\n').replace(/\n+$/,'');
-
+      let result = String(meta.output || '').replace(/\r\n/g,'\n').replace(/\n+$/,'');
       el('output').textContent = result || '(کد اجرا شد و خروجی متنی نداشت)';
 
-      if(isCorrect(lesson, result)){
+      const verdict = checkLesson(lesson, meta);
+
+      if(verdict.ok){
         el('status').textContent = '✓ پاسخ درست';
         el('status').className = 'status ok';
-        el('feedback').textContent = '✓ آفرین! خروجی کدت درست است.';
+        el('feedback').textContent = '✓ آفرین! کدت مفهوم تمرین را درست پیاده‌سازی کرد.';
         el('feedback').className = 'feedback ok';
 
         if(!done.includes(idx)){
           done.push(idx);
-          localStorage.setItem('academy_done_v2', JSON.stringify(done));
+          localStorage.setItem('academy_done_v3', JSON.stringify(done));
         }
 
         el('complete').disabled = false;
@@ -1075,11 +1353,10 @@ function bindEvents(){
         const pc = Math.min(100, Math.round(done.length / lessons.length * 100));
         el('percent').textContent = toFaDigits(pc) + '٪ تکمیل';
         el('fill').style.width = pc + '%';
-
       } else {
-        el('status').textContent = 'اجرا شد؛ خروجی را بررسی کن';
+        el('status').textContent = 'اجرا شد؛ شرط تمرین کامل نشد';
         el('status').className = 'status err';
-        el('feedback').textContent = '❗ کد اجرا شد، اما خروجی با پاسخ مورد انتظار یکی نیست. راهنمایی را ببین و دوباره تلاش کن.';
+        el('feedback').textContent = '❗ ' + (verdict.reason || 'کد اجرا شد، اما هنوز مفهوم تمرین را کامل پیاده نکرده‌ای. راهنمایی را ببین و دوباره تلاش کن.');
         el('feedback').className = 'feedback err';
       }
 
@@ -1092,16 +1369,12 @@ function bindEvents(){
         el('feedback').textContent = 'برای اولین بار اتصال اینترنت لازم است. صفحه را تازه‌سازی و دوباره تلاش کن.';
         el('feedback').className = 'feedback err';
       } else {
-        const raw = String(e);
-        const info = translateError(raw);
-
+        const info = translateError(String(e));
         el('output').textContent = 'خطا: ' + info.fa;
         el('output').className = 'output err';
         el('status').textContent = 'خطا در کد';
         el('status').className = 'status err';
-        el('feedback').innerHTML =
-          '❗ ' + escapeHtml(info.fa) +
-          (info.tech ? '<br><span style="opacity:.65;font-size:11px">جزئیات فنی: ' + escapeHtml(info.tech) + '</span>' : '');
+        el('feedback').innerHTML = '❗ ' + escapeHtml(info.fa);
         el('feedback').className = 'feedback err';
       }
     } finally {
@@ -1129,20 +1402,17 @@ function net(){
    شروع برنامه
    ============================================================ */
 async function init(){
-  // درس‌های اضافی اختیاری از فایل extra-lessons.js
   try {
     await import('./extra-lessons.js');
-  } catch(e) {
-    // فایل اختیاری است؛ اگر نبود، برنامه عادی کار می‌کند.
-  }
+  } catch(e) {}
 
   const extra = Array.isArray(window.EXTRA_LESSONS) ? window.EXTRA_LESSONS : [];
   lessons = [...BASE_LESSONS, ...extra];
-
   if(!lessons.length) lessons = BASE_LESSONS;
 
   done = done.filter(i => Number.isInteger(i) && i >= 0 && i < lessons.length);
 
+  setupEditor();
   bindEvents();
   render();
   net();
