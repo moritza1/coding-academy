@@ -263,10 +263,6 @@ window.EXTRA_LESSONS = (window.EXTRA_LESSONS || []).concat([
 ]);
 
 
-
-
-..........
-
  // window.EXTRA_LESSONS = (window.EXTRA_LESSONS || []).concat([
 //  {
 //    title: "عنوان درس جدید",
