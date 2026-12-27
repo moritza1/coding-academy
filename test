@@ -708,4 +708,45 @@ function backupJSON() {
 function restoreJSON(e) {
   const file = e.target.files[0];
   if (!file) return;
-  const reader = new File
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (Array.isArray(data)) {
+        records = data;
+        clearDB();
+        for (const r of records) persistRecord(r);
+        renderAll();
+        log("پشتیبان با موفقیت بازیابی شد.");
+      }
+    } catch (err) { alert("فایل پشتیبان نامعتبر است."); }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+}
+
+document.getElementById("fileInput").addEventListener("change", e => {
+  const f = e.target.files;
+  e.target.value = "";
+  handleFiles(f);
+});
+document.getElementById("folderInput").addEventListener("change", e => {
+  const f = e.target.files;
+  e.target.value = "";
+  handleFiles(f);
+});
+const dz = document.getElementById("dropZone");
+dz.addEventListener("click", () => document.getElementById("fileInput").click());
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.style.background = "#93c5fd"; });
+dz.addEventListener("dragleave", () => { dz.style.background = ""; });
+dz.addEventListener("drop", e => {
+  e.preventDefault();
+  dz.style.background = "";
+  handleFiles(e.dataTransfer.files);
+});
+
+// شروع
+initStorage().then(() => initAI());
+</script>
+</body>
+</html>
