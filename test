@@ -1,1 +1,716 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه آمار بازدیدکنندگان نیروگاه</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #dbeafe;
+    --success: #15803d;
+    --danger: #b91c1c;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; font-family: Tahoma, "Segoe UI", sans-serif; }
+  body { margin: 0; padding: 15px; background: var(--bg); color: var(--text); }
+  .container { max-width: 1200px; margin: 0 auto; }
+  header {
+    background: var(--primary); color: #fff; padding: 15px 20px;
+    border-radius: 10px; margin-bottom: 15px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  header h1 { margin: 0; font-size: 20px; }
+  .status-badge {
+    background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 20px; font-size: 13px;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border-radius: 10px; padding: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 15px;
+  }
+  .card h2 { margin: 0 0 12px 0; font-size: 16px; color: var(--primary); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+  label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: bold; }
+  input[type="text"], input[type="number"], select {
+    width: 100%; padding: 9px 10px; border: 1px solid var(--border);
+    border-radius: 6px; font-size: 14px; margin-bottom: 10px;
+  }
+  .drop-zone {
+    border: 2px dashed var(--primary); background: var(--primary-light);
+    border-radius: 8px; padding: 20px; text-align: center; cursor: pointer;
+    transition: 0.2s; margin-bottom: 10px;
+  }
+  .drop-zone:hover { background: #bfdbfe; }
+  .drop-zone p { margin: 5px 0; font-size: 14px; }
+  .btn {
+    padding: 9px 15px; border: none; border-radius: 6px; cursor: pointer;
+    font-size: 14px; font-weight: bold; transition: 0.2s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: #1e3a8a; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 4px 9px; font-size: 12px; }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px; text-align: center; }
+  th { background: #f8fafc; font-weight: bold; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px; }
+  .stat-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; text-align: center; }
+  .stat-box .num { font-size: 24px; font-weight: bold; color: var(--primary); }
+  .stat-box .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .thumb { width: 70px; height: 50px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 1px solid #ccc; }
+  .bar-wrap { background: #e2e8f0; border-radius: 4px; height: 10px; width: 100%; overflow: hidden; }
+  .bar-fill { background: var(--primary); height: 100%; }
+  .log-box {
+    background: #0f172a; color: #e2e8f0; font-family: monospace; font-size: 12px;
+    padding: 10px; border-radius: 6px; max-height: 140px; overflow-y: auto; direction: ltr; text-align: left;
+  }
+  .hidden { display: none !important; }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex;
+    align-items: center; justify-content: center; z-index: 999;
+  }
+  .modal-bg img { max-width: 90%; max-height: 90%; border-radius: 8px; background: #fff; }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>⚡ سامانه آمار بازدیدکنندگان نیروگاه</h1>
+    <div class="status-badge" id="aiStatus">در حال آماده‌سازی هوش مصنوعی...</div>
+  </header>
+
+  <div class="grid no-print">
+    <div class="card">
+      <h2>۱. ورود اطلاعات بازدیدکننده</h2>
+      <label>نام ارگان / مدرسه / گروه بازدیدکننده:</label>
+      <input type="text" id="orgName" list="orgList" placeholder="مثلاً: مدرسه شهید بهشتی / شرکت برق منطقه‌ای">
+      <datalist id="orgList"></datalist>
+
+      <label>تاریخ پیش‌فرض (اختیاری - اگر خالی باشد از EXIF خود عکس خوانده می‌شود):</label>
+      <input type="text" id="manualDate" placeholder="مثلاً 1403/08/15">
+
+      <div class="drop-zone" id="dropZone">
+        <p>📸 عکس‌های دسته‌جمعی را اینجا بکش و رها کن یا کلیک کن</p>
+        <p style="font-size:12px; color:#475569;">می‌تونی چند عکس یا کل یک پوشه را یکجا انتخاب کنی (بدون محدودیت تعداد)</p>
+        <input type="file" id="fileInput" multiple accept="image/*" class="hidden">
+        <input type="file" id="folderInput" webkitdirectory directory multiple class="hidden">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">انتخاب عکس‌ها</button>
+        <button class="btn btn-outline" onclick="document.getElementById('folderInput').click()">انتخاب کل پوشه</button>
+      </div>
+      <div class="log-box" id="logBox" style="margin-top:10px;">آماده دریافت عکس...</div>
+    </div>
+
+    <div class="card">
+      <h2>۲. گزارش سریع و مدیریت</h2>
+      <label>انتخاب سال شمسی برای گزارش:</label>
+      <select id="yearSelect" onchange="renderAll()"></select>
+      <p style="font-size:12px; color:var(--muted); margin:6px 0;">
+        تعداد کل رکوردهای ذخیره‌شده: <b id="totalRecordsCount">0</b> |
+        محل ذخیره‌سازی: <b id="storageType">IndexedDB</b>
+      </p>
+
+      <div class="btn-row">
+        <button class="btn btn-success" onclick="exportCSV()">📊 خروجی Excel (CSV)</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨 چاپ / PDF</button>
+        <button class="btn btn-outline" onclick="backupJSON()">💾 پشتیبان JSON</button>
+        <button class="btn btn-outline" onclick="document.getElementById('restoreInput').click()">📂 بازیابی</button>
+        <input type="file" id="restoreInput" accept=".json" class="hidden" onchange="restoreJSON(event)">
+        <button class="btn btn-danger" onclick="clearAll()">🗑 پاک کردن همه</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:10px;">
+        ✅ رکوردها در حافظه دائمی مرورگر (IndexedDB) ذخیره می‌شوند و محدودیت ۵ عکسی قبلی برطرف شده است.
+      </p>
+    </div>
+  </div>
+
+  <div class="summary-cards" id="summaryCards"></div>
+
+  <div class="card">
+    <h2>📅 آمار ماهانه بازدیدکنندگان</h2>
+    <div id="monthlyReport"></div>
+  </div>
+
+  <div class="card">
+    <h2>🏢 آمار به تفکیک ارگان / مدرسه</h2>
+    <div id="orgReport"></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 جزئیات کلیه بازدیدها (امکان اصلاح تعداد با + و -)</h2>
+    <div style="overflow-x:auto;">
+      <table id="detailsTable">
+        <thead>
+          <tr>
+            <th>ردیف</th>
+            <th>تصویر (جهت بررسی شمارش)</th>
+            <th>تاریخ شمسی</th>
+            <th>ارگان / مدرسه</th>
+            <th>تعداد افراد</th>
+            <th class="no-print">اصلاح دستی</th>
+            <th class="no-print">حذف</th>
+          </tr>
+        </thead>
+        <tbody id="detailsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="imgModal" class="modal-bg hidden" onclick="this.classList.add('hidden')">
+  <img id="modalImg" src="" alt="preview">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
+<script>
+const MONTHS_FA = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const OLD_STORAGE_KEY = "powerplant_visitors_v1";
+let records = [];
+let cocoModel = null;
+let db = null;
+
+function log(msg) {
+  const box = document.getElementById("logBox");
+  const time = new Date().toLocaleTimeString("fa-IR");
+  box.innerHTML = `[${time}] ${msg}<br>` + box.innerHTML;
+}
+
+// ---------- IndexedDB ----------
+function openDB() {
+  return new Promise((resolve) => {
+    if (!window.indexedDB) return resolve(null);
+    const req = indexedDB.open("powerplant_visitors_db", 1);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains("records")) {
+        d.createObjectStore("records", { keyPath: "id" });
+      }
+    };
+    req.onsuccess = (e) => {
+      db = e.target.result;
+      document.getElementById("storageType").textContent = "IndexedDB (نامحدود)";
+      resolve(db);
+    };
+    req.onerror = () => resolve(null);
+  });
+}
+
+function idbGetAll() {
+  return new Promise((resolve) => {
+    if (!db) return resolve([]);
+    const tx = db.transaction("records", "readonly");
+    const req = tx.objectStore("records").getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => resolve([]);
+  });
+}
+
+function idbPut(rec) {
+  return new Promise((resolve) => {
+    if (!db) return resolve(false);
+    const tx = db.transaction("records", "readwrite");
+    tx.objectStore("records").put(rec);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
+
+function idbDelete(id) {
+  return new Promise((resolve) => {
+    if (!db) return resolve();
+    const tx = db.transaction("records", "readwrite");
+    tx.objectStore("records").delete(id);
+    tx.oncomplete = () => resolve();
+  });
+}
+
+function idbClear() {
+  return new Promise((resolve) => {
+    if (!db) return resolve();
+    const tx = db.transaction("records", "readwrite");
+    tx.objectStore("records").clear();
+    tx.oncomplete = () => resolve();
+  });
+}
+
+// انتقال رکوردهای قبلی از localStorage به IndexedDB
+async function loadAndMigrate() {
+  await openDB();
+  let data = await idbGetAll();
+
+  const oldRaw = localStorage.getItem(OLD_STORAGE_KEY);
+  if (oldRaw) {
+    try {
+      const oldArr = JSON.parse(oldRaw);
+      if (Array.isArray(oldArr) && oldArr.length) {
+        // اضافه کردن رکوردهایی که در IDB نیستند
+        const existingIds = new Set(data.map(r => r.id));
+        for (const r of oldArr) {
+          if (!existingIds.has(r.id)) {
+            await idbPut(r);
+            data.push(r);
+          }
+        }
+        localStorage.removeItem(OLD_STORAGE_KEY);
+        log(`✓ ${oldArr.length} رکورد قبلی به حافظه جدید منتقل شد و حافظه قدیمی آزاد شد.`);
+      }
+    } catch (e) {
+      console.warn("Migration error:", e);
+    }
+  }
+  records = data.sort((a,b) => a.jy - b.jy || a.jm - b.jm || a.jd - b.jd);
+  renderAll();
+}
+
+// ---------- تاریخ شمسی ----------
+function gregorianToJalali(gy, gm, gd) {
+  const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  let jy = (gy <= 1600) ? 0 : 979;
+  gy -= (gy <= 1600) ? 621 : 1600;
+  const gy2 = (gm > 2) ? (gy + 1) : gy;
+  let days = (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100)
+           + Math.floor((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+  jy += 33 * Math.floor(days / 12053);
+  days %= 12053;
+  jy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) {
+    jy += Math.floor((days - 1) / 365);
+    days = (days - 1) % 365;
+  }
+  const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+  const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+  return { jy, jm, jd };
+}
+
+async function extractExifDate(file) {
+  try {
+    const buf = await file.slice(0, 128 * 1024).arrayBuffer();
+    const dv = new DataView(buf);
+    if (dv.getUint16(0) !== 0xFFD8) return null;
+    let offset = 2;
+    while (offset < dv.byteLength - 4) {
+      const marker = dv.getUint16(offset);
+      if ((marker & 0xFF00) !== 0xFF00) break;
+      const size = dv.getUint16(offset + 2);
+      if (marker === 0xFFE1) {
+        const exifStart = offset + 4;
+        if (dv.getUint32(exifStart) === 0x45786966) {
+          const tiff = exifStart + 6;
+          const little = dv.getUint16(tiff) === 0x4949;
+          const get16 = (o) => dv.getUint16(o, little);
+          const get32 = (o) => dv.getUint32(o, little);
+          const ifd0 = tiff + get32(tiff + 4);
+          let exifIfd = null;
+          const entries0 = get16(ifd0);
+          for (let i = 0; i < entries0; i++) {
+            const entry = ifd0 + 2 + i * 12;
+            const tag = get16(entry);
+            if (tag === 0x8769) exifIfd = tiff + get32(entry + 8);
+            if (tag === 0x0132 || tag === 0x9003) {
+              const count = get32(entry + 4);
+              const valOff = tiff + get32(entry + 8);
+              let s = "";
+              for (let j = 0; j < Math.min(count, 20); j++) {
+                const c = dv.getUint8(valOff + j);
+                if (c === 0) break;
+                s += String.fromCharCode(c);
+              }
+              const m = s.match(/(\d{4}):(\d{2}):(\d{2})/);
+              if (m) return new Date(+m[1], +m[2]-1, +m[3]);
+            }
+          }
+          if (exifIfd) {
+            const entries1 = get16(exifIfd);
+            for (let i = 0; i < entries1; i++) {
+              const entry = exifIfd + 2 + i * 12;
+              const tag = get16(entry);
+              if (tag === 0x9003) {
+                const count = get32(entry + 4);
+                const valOff = tiff + get32(entry + 8);
+                let s = "";
+                for (let j = 0; j < Math.min(count, 20); j++) {
+                  const c = dv.getUint8(valOff + j);
+                  if (c === 0) break;
+                  s += String.fromCharCode(c);
+                }
+                const m = s.match(/(\d{4}):(\d{2}):(\d{2})/);
+                if (m) return new Date(+m[1], +m[2]-1, +m[3]);
+              }
+            }
+          }
+        }
+      }
+      offset += 2 + size;
+    }
+  } catch (e) { /* ignore */ }
+  return null;
+}
+
+function parseManualShamsiDate(str) {
+  if (!str) return null;
+  const clean = str.trim()
+    .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+    .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  const m = clean.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  if (!m) return null;
+  return { jy: +m[1], jm: +m[2], jd: +m[3] };
+}
+
+// ---------- هوش مصنوعی ----------
+async function initAI() {
+  const badge = document.getElementById("aiStatus");
+  try {
+    log("در حال بارگذاری مدل هوش مصنوعی COCO-SSD...");
+    cocoModel = await cocoSsd.load({ base: "lite_mobilenet_v2" });
+    badge.textContent = "✅ هوش مصنوعی آماده است (شمارش افراد فعال)";
+    log("مدل COCO-SSD با موفقیت بارگذاری شد.");
+  } catch (err) {
+    console.warn("COCO-SSD failed:", err);
+    badge.textContent = "⚠️ حالت آفلاین/دستی";
+    log("خطا در بارگذاری مدل: " + err.message + " — می‌توانید تعداد را دستی وارد کنید.");
+  }
+}
+
+// پردازش هر عکس: کوچک‌سازی برای AI و ساخت بندانگشتی
+async function analyzeImage(file) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = async () => {
+      try {
+        // 1) بوم مخصوص تشخیص (حداکثر 640px) برای جلوگیری از پر شدن WebGL
+        const detMax = 640;
+        const dScale = Math.min(1, detMax / img.width);
+        const detCanvas = document.createElement("canvas");
+        detCanvas.width = Math.round(img.width * dScale);
+        detCanvas.height = Math.round(img.height * dScale);
+        const dCtx = detCanvas.getContext("2d");
+        dCtx.drawImage(img, 0, 0, detCanvas.width, detCanvas.height);
+
+        // 2) بوم بندانگشتی (حداکثر 420px) برای ذخیره سبک
+        const thumbMax = 420;
+        const tScale = Math.min(1, thumbMax / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * tScale);
+        canvas.height = Math.round(img.height * tScale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        let count = 0;
+        if (cocoModel) {
+          try {
+            if (typeof tf !== "undefined") tf.engine().startScope();
+            const preds = await cocoModel.detect(detCanvas);
+            if (typeof tf !== "undefined") tf.engine().endScope();
+
+            const persons = preds.filter(p => p.class === "person" && p.score >= 0.35);
+            count = persons.length;
+
+            // تبدیل مختصات نسبی به بندانگشتی و کشیدن کادر سبز
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#16a34a";
+            ctx.fillStyle = "rgba(22,163,74,0.15)";
+            ctx.font = "bold 12px Tahoma";
+            persons.forEach((p, idx) => {
+              const [x, y, w, h] = p.bbox;
+              const rx = (x / detCanvas.width) * canvas.width;
+              const ry = (y / detCanvas.height) * canvas.height;
+              const rw = (w / detCanvas.width) * canvas.width;
+              const rh = (h / detCanvas.height) * canvas.height;
+              ctx.strokeRect(rx, ry, rw, rh);
+              ctx.fillRect(rx, ry, rw, rh);
+              ctx.fillStyle = "#15803d";
+              ctx.fillText(`#${idx+1}`, rx + 3, ry + 14);
+              ctx.fillStyle = "rgba(22,163,74,0.15)";
+            });
+          } catch (e) {
+            console.warn("detect error:", e);
+            if (typeof tf !== "undefined") {
+              try { tf.engine().endScope(); } catch (_) {}
+            }
+          }
+        }
+
+        const thumb = canvas.toDataURL("image/jpeg", 0.55);
+        URL.revokeObjectURL(url);
+        resolve({ count, thumb });
+      } catch (e) {
+        URL.revokeObjectURL(url);
+        resolve({ count: 0, thumb: "" });
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve({ count: 0, thumb: "" });
+    };
+    img.src = url;
+  });
+}
+
+// ---------- پردازش فایل‌ها ----------
+async function handleFiles(fileList) {
+  const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
+  if (!files.length) return;
+
+  const org = document.getElementById("orgName").value.trim() || "نامشخص";
+  const manualDate = parseManualShamsiDate(document.getElementById("manualDate").value);
+
+  log(`شروع پردازش ${files.length} عکس برای «${org}»...`);
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    log(`(${i+1}/${files.length}) در حال پردازش ${file.name} ...`);
+    try {
+      const exifDate = await extractExifDate(file);
+      const rawDate = exifDate || new Date(file.lastModified);
+      let jy, jm, jd;
+      if (manualDate) {
+        jy = manualDate.jy; jm = manualDate.jm; jd = manualDate.jd;
+      } else {
+        const sh = gregorianToJalali(rawDate.getFullYear(), rawDate.getMonth() + 1, rawDate.getDate());
+        jy = sh.jy; jm = sh.jm; jd = sh.jd;
+      }
+
+      const aiRes = await analyzeImage(file);
+
+      const rec = {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        filename: file.name,
+        org: org,
+        count: aiRes.count,
+        thumb: aiRes.thumb,
+        jy: jy,
+        jm: jm,
+        jd: jd,
+        shamsiStr: `${jy}/${String(jm).padStart(2,"0")}/${String(jd).padStart(2,"0")}`,
+        sourceDate: exifDate ? "EXIF" : (manualDate ? "دستی" : "تاریخ فایل")
+      };
+
+      await idbPut(rec);
+      records.push(rec);
+      records.sort((a,b) => a.jy - b.jy || a.jm - b.jm || a.jd - b.jd);
+      renderAll();
+      log(`✓ ${file.name}: ${aiRes.count} نفر — تاریخ: ${jy}/${jm}/${jd}`);
+
+      // استراحت کوتاه به مرورگر برای آزادسازی حافظه
+      await new Promise(r => setTimeout(r, 60));
+    } catch (err) {
+      console.error(err);
+      log(`✗ خطا در ${file.name}: ${err.message}`);
+    }
+  }
+  log(`✅ پردازش ${files.length} عکس تمام شد.`);
+}
+
+// ---------- نمایش و گزارش ----------
+function renderAll() {
+  document.getElementById("totalRecordsCount").textContent = records.length.toLocaleString("fa-IR");
+
+  const orgList = document.getElementById("orgList");
+  const uniqueOrgs = [...new Set(records.map(r => r.org).filter(Boolean))];
+  orgList.innerHTML = uniqueOrgs.map(o => `<option value="${o}">`).join("");
+
+  const yearSel = document.getElementById("yearSelect");
+  const years = [...new Set(records.map(r => r.jy))].sort((a,b) => b - a);
+  if (!years.length) years.push(1403);
+  const currentVal = yearSel.value;
+  yearSel.innerHTML = years.map(y => `<option value="${y}">سال ${y}</option>`).join("");
+  if (years.includes(+currentVal)) yearSel.value = currentVal;
+
+  const selectedYear = +yearSel.value || years[0];
+  const yearRecs = records.filter(r => r.jy === selectedYear);
+
+  const totalVisitors = yearRecs.reduce((s, r) => s + (+r.count || 0), 0);
+  const sessions = yearRecs.length;
+  const avg = sessions ? Math.round(totalVisitors / sessions) : 0;
+  const orgCount = new Set(yearRecs.map(r => r.org)).size;
+
+  document.getElementById("summaryCards").innerHTML = `
+    <div class="stat-box"><div class="num">${totalVisitors.toLocaleString("fa-IR")}</div><div class="lbl">کل بازدیدکنندگان سال ${selectedYear}</div></div>
+    <div class="stat-box"><div class="num">${sessions.toLocaleString("fa-IR")}</div><div class="lbl">تعداد بازدید / جلسات</div></div>
+    <div class="stat-box"><div class="num">${avg.toLocaleString("fa-IR")}</div><div class="lbl">میانگین نفر در هر بازدید</div></div>
+    <div class="stat-box"><div class="num">${orgCount.toLocaleString("fa-IR")}</div><div class="lbl">تعداد ارگان‌های متمایز</div></div>
+  `;
+
+  const maxMonthTotal = Math.max(1, ...MONTHS_FA.map((_, idx) => {
+    return yearRecs.filter(r => r.jm === idx + 1).reduce((s, r) => s + (+r.count || 0), 0);
+  }));
+  let monthlyHtml = `<table><thead><tr><th>ماه</th><th>تعداد جلسات</th><th>تعداد بازدیدکنندگان</th><th>نمودار</th></tr></thead><tbody>`;
+  let grandTotal = 0;
+  MONTHS_FA.forEach((name, idx) => {
+    const mRecs = yearRecs.filter(r => r.jm === idx + 1);
+    const sum = mRecs.reduce((s, r) => s + (+r.count || 0), 0);
+    grandTotal += sum;
+    const pct = Math.round((sum / maxMonthTotal) * 100);
+    monthlyHtml += `<tr>
+      <td><b>${name}</b></td>
+      <td>${mRecs.length.toLocaleString("fa-IR")}</td>
+      <td><b>${sum.toLocaleString("fa-IR")}</b></td>
+      <td><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div></td>
+    </tr>`;
+  });
+  monthlyHtml += `<tr style="background:#dbeafe; font-weight:bold;">
+      <td>جمع کل سال ${selectedYear}</td>
+      <td>${sessions.toLocaleString("fa-IR")}</td>
+      <td>${grandTotal.toLocaleString("fa-IR")}</td>
+      <td></td>
+    </tr></tbody></table>`;
+  document.getElementById("monthlyReport").innerHTML = monthlyHtml;
+
+  const orgMap = {};
+  yearRecs.forEach(r => {
+    const k = r.org || "نامشخص";
+    if (!orgMap[k]) orgMap[k] = { sessions: 0, total: 0, months: new Set() };
+    orgMap[k].sessions++;
+    orgMap[k].total += (+r.count || 0);
+    orgMap[k].months.add(MONTHS_FA[r.jm - 1]);
+  });
+  let orgHtml = `<table><thead><tr><th>نام ارگان / مدرسه</th><th>تعداد جلسات</th><th>جمع بازدیدکنندگان</th><th>ماه‌های مراجعه</th></tr></thead><tbody>`;
+  Object.entries(orgMap).sort((a,b) => b[1].total - a[1].total).forEach(([name, info]) => {
+    orgHtml += `<tr>
+      <td><b>${name}</b></td>
+      <td>${info.sessions.toLocaleString("fa-IR")}</td>
+      <td>${info.total.toLocaleString("fa-IR")}</td>
+      <td>${[...info.months].join("، ")}</td>
+    </tr>`;
+  });
+  if (!Object.keys(orgMap).length) {
+    orgHtml += `<tr><td colspan="4">هنوز رکوردی برای این سال ثبت نشده است.</td></tr>`;
+  }
+  orgHtml += `</tbody></table>`;
+  document.getElementById("orgReport").innerHTML = orgHtml;
+
+  const tbody = document.getElementById("detailsBody");
+  tbody.innerHTML = "";
+  yearRecs.forEach((r, idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td>${r.thumb ? `<img class="thumb" src="${r.thumb}" onclick="showImg('${r.id}')">` : "-"}</td>
+      <td>${r.shamsiStr} <span style="font-size:10px;color:#64748b;">(${r.sourceDate})</span></td>
+      <td>${r.org}</td>
+      <td><b>${(+r.count).toLocaleString("fa-IR")}</b> نفر</td>
+      <td class="no-print">
+        <button class="btn btn-outline btn-sm" onclick="changeCount('${r.id}', 1)">+</button>
+        <button class="btn btn-outline btn-sm" onclick="changeCount('${r.id}', -1)">-</button>
+      </td>
+      <td class="no-print">
+        <button class="btn btn-danger btn-sm" onclick="deleteRecord('${r.id}')">حذف</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function changeCount(id, delta) {
+  const rec = records.find(r => r.id === id);
+  if (!rec) return;
+  rec.count = Math.max(0, (+rec.count || 0) + delta);
+  await idbPut(rec);
+  renderAll();
+}
+
+async function deleteRecord(id) {
+  if (!confirm("این رکورد حذف شود؟")) return;
+  records = records.filter(r => r.id !== id);
+  await idbDelete(id);
+  renderAll();
+}
+
+function showImg(id) {
+  const rec = records.find(r => r.id === id);
+  if (!rec || !rec.thumb) return;
+  document.getElementById("modalImg").src = rec.thumb;
+  document.getElementById("imgModal").classList.remove("hidden");
+}
+
+async function clearAll() {
+  if (!confirm("همه رکوردها پاک شوند؟ این عمل قابل بازگشت نیست.")) return;
+  records = [];
+  await idbClear();
+  renderAll();
+}
+
+function exportCSV() {
+  const year = document.getElementById("yearSelect").value;
+  const rows = [["ردیف","سال","ماه","تاریخ شمسی","ارگان/مدرسه","تعداد نفرات","نام فایل","منبع تاریخ"]];
+  records.filter(r => String(r.jy) === year).forEach((r, i) => {
+    rows.push([i+1, r.jy, MONTHS_FA[r.jm-1], r.shamsiStr, r.org, r.count, r.filename, r.sourceDate]);
+  });
+  const csv = "\uFEFF" + rows.map(row => row.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `آمار_بازدیدکنندگان_${year}.csv`;
+  a.click();
+}
+
+function backupJSON() {
+  const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "backup_visitors.json";
+  a.click();
+}
+
+function restoreJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (Array.isArray(data)) {
+        await idbClear();
+        records = data;
+        for (const r of records) await idbPut(r);
+        renderAll();
+        log("پشتیبان با موفقیت بازیابی شد.");
+      }
+    } catch (err) { alert("فایل پشتیبان نامعتبر است."); }
+  };
+  reader.readAsText(file);
+}
+
+document.getElementById("fileInput").addEventListener("change", e => {
+  handleFiles(e.target.files);
+  e.target.value = "";
+});
+document.getElementById("folderInput").addEventListener("change", e => {
+  handleFiles(e.target.files);
+  e.target.value = "";
+});
+const dz = document.getElementById("dropZone");
+dz.addEventListener("click", () => document.getElementById("fileInput").click());
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.style.background = "#93c5fd"; });
+dz.addEventListener("dragleave", () => { dz.style.background = ""; });
+dz.addEventListener("drop", e => {
+  e.preventDefault();
+  dz.style.background = "";
+  handleFiles(e.dataTransfer.files);
+});
+
+// شروع
+loadAndMigrate().then(() => initAI());
+</script>
+</body>
+</html>
